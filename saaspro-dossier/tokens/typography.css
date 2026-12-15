@@ -1,0 +1,58 @@
+/* SaaS Pro Dossier — typography tokens */
+@import url('../fonts/fonts.css'); /* local font files; no network needed */
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+  --text-3xl: 34px;
+  --text-4xl: 44px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.55;
+
+  --tracking-tight: -0.02em;
+  --tracking-caps: 0.08em;
+  --font-title: var(--font-mono);
+  --title-case: uppercase;
+  --title-tracking: 0.08em;
+  --title-scale: 0.86;
+  --title-mark: none;
+  --font-label: var(--font-mono);
+  --label-case: uppercase;
+  --label-tracking: 0.08em;
+  --label-scale: 0.85;
+  --font-number: var(--font-sans);
+  --number-weight: 800;
+  --number-tracking: -0.02em;
+  --font-display: var(--font-sans);
+  --display-case: none;
+  --display-tracking: -0.03em;
+  --display-scale: 1.38;
+  --display-weight: 800;
+  --font-badge: var(--font-mono);
+  --badge-case: uppercase;
+  --badge-tracking: 0.06em;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--brand-600); text-decoration: none; }
+a:hover { color: var(--brand-700); text-decoration: underline; }

@@ -1,0 +1,57 @@
+<!-- @dsCard group="Brand" viewport="700x160" name="Motion" subtitle="Ease-out entrances, spring accents — see MOTION.md" -->
+<meta charset="utf-8">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../styles.css">
+<style>
+body{margin:0;padding:18px;background:var(--surface-card);font-family:var(--font-sans);color:var(--ink-800);}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.sw{flex:1;min-width:70px;height:64px;border-radius:min(12px, var(--radius-max));display:flex;flex-direction:column;justify-content:flex-end;padding:8px;box-sizing:border-box;}
+.sw b{font-size:10px;font-weight:700;}
+.sw span{font-size:9px;opacity:0.8;font-family:var(--font-mono);}
+a{color:var(--brand-600);} a:hover{color:var(--brand-700);}
+
+</style>
+
+<div style="display:flex;gap:10px">
+  
+  <div style="flex:1;background:var(--ink-050);border-radius:min(14px, var(--radius-max));padding:14px;overflow:hidden">
+    <div style="height:34px;position:relative"><div style="width:26px;height:26px;border-radius:min(9px, var(--radius-max));background:var(--brand-500);animation:slide-ease-out 1.8s var(--ease-out) infinite alternate"></div></div>
+    <div style="font-size:11px;font-weight:700;color:var(--ink-700);margin-top:8px">ease-out</div>
+    <div style="font-size:10px;color:var(--text-muted)">hover · 360ms</div>
+  </div>
+  <div style="flex:1;background:var(--ink-050);border-radius:min(14px, var(--radius-max));padding:14px;overflow:hidden">
+    <div style="height:34px;position:relative"><div style="width:26px;height:26px;border-radius:min(9px, var(--radius-max));background:var(--brand-500);animation:slide-enter 1.8s var(--ease-enter) infinite alternate"></div></div>
+    <div style="font-size:11px;font-weight:700;color:var(--ink-700);margin-top:8px">enter</div>
+    <div style="font-size:10px;color:var(--text-muted)">entrances · 560ms</div>
+  </div>
+  <div style="flex:1;background:var(--ink-050);border-radius:min(14px, var(--radius-max));padding:14px;overflow:hidden">
+    <div style="height:34px;position:relative"><div style="width:26px;height:26px;border-radius:min(9px, var(--radius-max));background:var(--brand-500);animation:slide-draw 1.8s var(--ease-draw) infinite alternate"></div></div>
+    <div style="font-size:11px;font-weight:700;color:var(--ink-700);margin-top:8px">draw</div>
+    <div style="font-size:10px;color:var(--text-muted)">chart lines · 1600ms</div>
+  </div>
+  <div style="flex:1;background:var(--ink-050);border-radius:min(14px, var(--radius-max));padding:14px;overflow:hidden">
+    <div style="height:34px;position:relative"><div style="width:26px;height:26px;border-radius:min(9px, var(--radius-max));background:var(--brand-500);animation:slide-spring 1.8s var(--ease-spring) infinite alternate"></div></div>
+    <div style="font-size:11px;font-weight:700;color:var(--ink-700);margin-top:8px">spring</div>
+    <div style="font-size:10px;color:var(--text-muted)">toggles · 560ms</div>
+  </div>
+  <div style="flex:1;background:var(--ink-050);border-radius:min(14px, var(--radius-max));padding:14px;overflow:hidden">
+    <div style="height:34px;position:relative"><div style="width:26px;height:26px;border-radius:min(9px, var(--radius-max));background:var(--brand-500);animation:slide-in-out 1.8s var(--ease-in-out) infinite alternate"></div></div>
+    <div style="font-size:11px;font-weight:700;color:var(--ink-700);margin-top:8px">in-out</div>
+    <div style="font-size:10px;color:var(--text-muted)">loops · 900ms</div>
+  </div>
+</div>
+<style>
+@keyframes slide-ease-out{from{transform:translateX(0)}to{transform:translateX(66px)}}
+@keyframes slide-enter{from{transform:translateX(0)}to{transform:translateX(66px)}}
+@keyframes slide-draw{from{transform:translateX(0)}to{transform:translateX(66px)}}
+@keyframes slide-spring{from{transform:translateX(0)}to{transform:translateX(66px)}}
+@keyframes slide-in-out{from{transform:translateX(0)}to{transform:translateX(66px)}}
+/* Under reduced motion the squares stand still. These keyframes are this page's own, so tokens/motion.css does not reach them. */
+@media (prefers-reduced-motion: reduce){
+@keyframes slide-ease-out{from,to{transform:none}}
+@keyframes slide-enter{from,to{transform:none}}
+@keyframes slide-draw{from,to{transform:none}}
+@keyframes slide-spring{from,to{transform:none}}
+@keyframes slide-in-out{from,to{transform:none}}
+}
+</style>

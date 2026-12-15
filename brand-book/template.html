@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>SaaS Pro Dossier — Design Reference Sheet &amp; Brand Book</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Theme, set before the first paint: ?theme=dark or ?theme=light in the address wins, then the last choice made with the switch, then light. */
+(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('sp-theme');}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');})();
+</script>
+<style>/* SaaS Pro Dossier — color tokens */
+:root {
+  /* Brand core */
+  --brand-500: #F0641E;
+  --brand-600: #B64300;
+  --brand-700: #A03900;
+  --brand-400: #FE8B5B;
+  --brand-300: #FBAA8A;
+  --brand-100: #FAE4DB;
+  --brand-050: #FDF2EE;
+
+  /* Blue secondary */
+  --blue-500: #678AB4;
+  --blue-400: #8AA5C6;
+  --blue-100: #E3E9F1;
+
+  /* Accents (chip colors from brand imagery) */
+  --accent-coral: #F2A08C;
+  --accent-coral-soft: #F8E8E3;
+  --accent-green: #9CC4A6;
+  --accent-green-soft: #E8F2EA;
+  --accent-orange: #E8C547;
+  --accent-orange-soft: #F8F2DD;
+  --accent-purple: #9A8F7E;
+  --accent-purple-soft: #EFEAE3;
+  --accent-teal: #D9D2C0;
+  --accent-teal-soft: #F2EFE8;
+
+  /* Semantic */
+  --success: #3F8855;
+  --success-soft: #E3F4E6;
+  --warning: #D7B431;
+  --warning-soft: #FBF4DC;
+  --danger: #D5493C;
+  --danger-soft: #FBE5E1;
+  --info: #678AB4;
+  --info-soft: #E3E9F1;
+  --success-text: #2E7846;
+  --warning-text: #866D00;
+  --danger-text: #C1362B;
+  --info-text: #436792;
+
+  /* Neutrals (warm, paper-tinted) */
+  --ink-900: #171613;
+  --ink-800: #2C2313;
+  --ink-700: #423929;
+  --ink-600: #45413A;
+  --ink-500: #635D53;
+  --ink-400: #908778;
+  --ink-300: #C8C2B9;
+  --ink-200: #E3DFDA;
+  --ink-100: #F0EEEB;
+  --ink-050: #F8F7F5;
+  --white: #FFFFFF;
+  --ink-fixed: #171613; /* ink-900 that stays dark in the dark theme: text on a coral, green, orange or warning fill, and on a white chip */
+
+  /* Dark data-card palette */
+  --navy-900: #171613;
+  --navy-800: #26241F;
+  --navy-700: #35322C;
+  --navy-line: rgba(255,255,255,0.12);
+  --navy-text: rgba(255,255,255,0.92);
+  --navy-text-dim: rgba(255,255,255,0.55);
+
+  /* Gradients */
+  --grad-brand: linear-gradient(135deg, #F0641E 0%, #F0641E 55%, #F0641E 100%); /* @kind color */
+  --grad-header: linear-gradient(90deg, #171613 0%, #171613 100%); /* @kind color */
+  --grad-coral: linear-gradient(150deg, #F2A08C 0%, #F2A08C 60%, #F2A08C 130%); /* @kind color */
+  --grad-green: linear-gradient(150deg, #9CC4A6 0%, #9CC4A6 100%); /* @kind color */
+  --grad-orange: linear-gradient(150deg, #E8C547 0%, #E8C547 100%); /* @kind color */
+  --grad-purple: linear-gradient(150deg, #9A8F7E 0%, #9A8F7E 100%); /* @kind color */
+  --grad-navy: linear-gradient(165deg, #171613 0%, #171613 100%); /* @kind color */
+  --grad-page: linear-gradient(180deg, #F3EFE6 0%, #F3EFE6 40%, #F3EFE6 100%); /* @kind color */
+
+  /* Semantic aliases */
+  --text-heading: var(--ink-900);
+  --text-body: var(--ink-600);
+  --text-muted: var(--ink-500);
+  --text-on-brand: var(--ink-fixed);
+  --text-on-coral: var(--ink-fixed);
+  --text-on-green: var(--ink-fixed);
+  --text-on-orange: var(--ink-fixed);
+  --text-on-purple: var(--ink-fixed);
+  --text-on-danger: #FFFFFF;
+  --text-on-inverse: #FFFFFF; /* text on --surface-inverse */
+  --surface-page: #F3EFE6;
+  --surface-card: #FBF9F4;
+  --surface-raised: #FBF9F4;
+  --surface-sunken: var(--ink-050);
+  --surface-control: #FBF9F4; /* text fields, selects, checkboxes, radios and the off switch */
+  --surface-inverse: var(--ink-900); /* the tooltip: the opposite of the page */
+  --surface-glass: rgba(255,255,255,0.65);
+  --glass-rgb: 255,255,255; /* @kind other */ /* the glass tint as r,g,b, for rgba(var(--glass-rgb), 0.72) */
+  --surface-dark: var(--navy-900);
+  --text-on-brand-chip: var(--brand-500);
+  --border-subtle: #171613;
+  --border-default: #171613;
+  --border-control: var(--ink-900);
+  --border-glass: rgba(255,255,255,0.55);
+  --focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--brand-600);
+}
+
+/* Keyboard focus: every control shows --focus-ring. Text fields and the slider thumb draw it themselves.
+   The transparent outline keeps a visible ring in forced-colors mode. */
+:where(a, button, summary, [tabindex], [role='button'], [role='tab'], [role='switch'], [role='checkbox'], [role='radio'], input[type='checkbox'], input[type='radio']):focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring) !important;
+}
+
+/* High-contrast (forced-colors) mode drops fills and shadows, so Checkbox, Switch and Slider redraw themselves in system colors. */
+@media (forced-colors: active) {
+  .sp-check, .sp-switch, .sp-switch-knob { forced-color-adjust: none; }
+  .sp-check { background: Canvas !important; border: 1.5px solid ButtonText !important; box-shadow: none !important; }
+  .sp-check[data-on] { background: Highlight !important; border-color: Highlight !important; }
+  .sp-check[data-on] svg { stroke: HighlightText; }
+  .sp-switch { background: Canvas !important; box-shadow: inset 0 0 0 1.5px ButtonText !important; }
+  .sp-switch[data-on] { background: Highlight !important; box-shadow: inset 0 0 0 1.5px Highlight !important; }
+  .sp-switch-knob { background: ButtonText !important; box-shadow: none !important; }
+  .sp-switch[data-on] .sp-switch-knob { background: HighlightText !important; }
+  .sp-check[data-focus], .sp-switch[data-focus] { outline: 2px solid CanvasText !important; }
+  .sp-slider { forced-color-adjust: none; background: linear-gradient(90deg, Highlight var(--sp-pct), Canvas var(--sp-pct)) !important; box-shadow: inset 0 0 0 1px ButtonText; }
+  .sp-slider::-webkit-slider-thumb { background: Canvas !important; border-color: ButtonText !important; box-shadow: none !important; }
+  .sp-slider::-moz-range-thumb { background: Canvas !important; border-color: ButtonText !important; box-shadow: none !important; }
+  .sp-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px Canvas, 0 0 0 4px CanvasText !important; }
+  .sp-slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px Canvas, 0 0 0 4px CanvasText !important; }
+}
+
+/* SaaS Pro Dossier — typography tokens */
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("ea1db4b5-cfac-4e9d-ae32-c88331c52f65") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("8eef0f8d-b55e-4886-b446-ffaedb51981a") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("e6de3065-2761-4812-bb03-6010a2843fc6") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("10907f53-2425-4eec-ac05-00c004de791c") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("bb615046-05c3-46a5-8f87-1391211a6b93") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("d304159c-eefd-4bbd-b000-b75d5440228d") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("ea1db4b5-cfac-4e9d-ae32-c88331c52f65") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("8eef0f8d-b55e-4886-b446-ffaedb51981a") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("e6de3065-2761-4812-bb03-6010a2843fc6") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("10907f53-2425-4eec-ac05-00c004de791c") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("bb615046-05c3-46a5-8f87-1391211a6b93") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("d304159c-eefd-4bbd-b000-b75d5440228d") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("cb92af42-c01f-42bb-bc1a-4cb8c93334df") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("69bce071-c9bc-471f-aee2-82d6567a50a8") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("ef174cd0-4046-472d-a809-1ea69ffd2afa") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("d25d35c1-56cd-40b9-9b6c-db02e5e2d809") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("cb92af42-c01f-42bb-bc1a-4cb8c93334df") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("69bce071-c9bc-471f-aee2-82d6567a50a8") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("ef174cd0-4046-472d-a809-1ea69ffd2afa") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("d25d35c1-56cd-40b9-9b6c-db02e5e2d809") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("cb92af42-c01f-42bb-bc1a-4cb8c93334df") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("69bce071-c9bc-471f-aee2-82d6567a50a8") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("ef174cd0-4046-472d-a809-1ea69ffd2afa") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("d25d35c1-56cd-40b9-9b6c-db02e5e2d809") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("cb92af42-c01f-42bb-bc1a-4cb8c93334df") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("69bce071-c9bc-471f-aee2-82d6567a50a8") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("ef174cd0-4046-472d-a809-1ea69ffd2afa") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("d25d35c1-56cd-40b9-9b6c-db02e5e2d809") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("cb92af42-c01f-42bb-bc1a-4cb8c93334df") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("69bce071-c9bc-471f-aee2-82d6567a50a8") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("ef174cd0-4046-472d-a809-1ea69ffd2afa") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("d25d35c1-56cd-40b9-9b6c-db02e5e2d809") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+  --text-3xl: 34px;
+  --text-4xl: 44px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.55;
+
+  --tracking-tight: -0.02em;
+  --tracking-caps: 0.08em;
+  --font-title: var(--font-mono);
+  --title-case: uppercase;
+  --title-tracking: 0.08em;
+  --title-scale: 0.86;
+  --title-mark: none;
+  --font-label: var(--font-mono);
+  --label-case: uppercase;
+  --label-tracking: 0.08em;
+  --label-scale: 0.85;
+  --font-number: var(--font-sans);
+  --number-weight: 800;
+  --number-tracking: -0.02em;
+  --font-display: var(--font-sans);
+  --display-case: none;
+  --display-tracking: -0.03em;
+  --display-scale: 1.38;
+  --display-weight: 800;
+  --font-badge: var(--font-mono);
+  --badge-case: uppercase;
+  --badge-tracking: 0.06em;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--brand-600); text-decoration: none; }
+a:hover { color: var(--brand-700); text-decoration: underline; }
+
+/* SaaS Pro Dossier — spacing, radius, elevation */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-pill: 0px;
+  /* v2 (style A) */
+  --radius-card: var(--radius-xl); /* cards and panels; was 18px in v1 */
+  --radius-row: var(--radius-sm); /* compact list rows */
+  --radius-notch: var(--radius-lg); /* notched tab cutout */
+  --row-h: 40px; /* compact list row height */
+  --row-gap: 4px; /* gap between list rows */
+  --radius-max: 0px;
+  --radius-round: 0px;
+
+  --shadow-xs: 0 0px 0px rgba(0,0,0,0);
+  --shadow-sm: 0 0px 0px rgba(0,0,0,0);
+  --shadow-md: 0 0px 0px rgba(0,0,0,0);
+  --shadow-lg: 0 0px 0px rgba(0,0,0,0);
+  --shadow-glow-brand: 0 0px 0px rgba(0,0,0,0);
+  --shadow-glow-green: 0 0px 0px rgba(0,0,0,0);
+  --shadow-glow-coral: 0 0px 0px rgba(0,0,0,0);
+  --shadow-inner-glass: inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+/* SaaS Pro Dossier — motion tokens */
+:root {
+  --dur-instant: 200ms; /* @kind other */
+  --dur-fast: 360ms; /* @kind other */
+  --dur-base: 560ms; /* @kind other */
+  --dur-slow: 900ms; /* @kind other */
+  --dur-hero: 1600ms; /* @kind other */
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* @kind other */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* @kind other */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* @kind other */
+  --ease-linear: linear; /* @kind other */
+  --ease-draw: cubic-bezier(0, 0, 0.58, 1); /* @kind other */
+  --ease-enter: cubic-bezier(0, 0, 0.58, 1); /* @kind other */
+}
+/* SaaS Pro Dossier: the marks that tokens alone cannot draw. */
+.sp-title::before { content: var(--title-mark); color: var(--brand-500); }
+body { counter-reset: sp-sec; }
+.sp-title::before { counter-increment: sp-sec; content: counter(sp-sec, decimal-leading-zero) " / "; }
+
+/* Fills: flat by default. Gradients and glows are opt-in per region.
+   Add the data-gradients attribute to any wrapper (or to html) to switch them on inside it. */
+:root {
+  --fill-brand: var(--brand-500); /* @kind color */
+  --fill-header: #171613; /* @kind color */
+  --fill-coral: var(--accent-coral); /* @kind color */
+  --fill-green: var(--accent-green); /* @kind color */
+  --fill-orange: var(--accent-orange); /* @kind color */
+  --fill-purple: var(--accent-purple); /* @kind color */
+  --fill-navy: var(--navy-900); /* @kind color */
+  --fill-danger: #B3261E; /* @kind color */
+  --glow-brand: 0 0 0 0 transparent; /* @kind shadow */
+  --glow-coral: 0 0 0 0 transparent; /* @kind shadow */
+  --glow-green: 0 0 0 0 transparent; /* @kind shadow */
+  --glow-orange: 0 0 0 0 transparent; /* @kind shadow */
+  --glow-purple: 0 0 0 0 transparent; /* @kind shadow */
+  --glow-navy: 0 0 0 0 transparent; /* @kind shadow */
+  --area-fill-top: 0.14; /* @kind other */
+  --area-fill-bottom: 0.14; /* @kind other */
+  --skeleton-fill: var(--ink-100); /* @kind color */
+  --skeleton-motion: sp-pulse 1.2s var(--ease-in-out) infinite; /* @kind other */
+}
+[data-gradients] {
+  --fill-brand: var(--grad-brand);
+  --fill-header: var(--grad-header);
+  --fill-coral: var(--grad-coral);
+  --fill-green: var(--grad-green);
+  --fill-orange: var(--grad-orange);
+  --fill-purple: var(--grad-purple);
+  --fill-navy: var(--grad-navy);
+  --glow-brand: var(--shadow-glow-brand);
+  --glow-coral: var(--shadow-glow-coral);
+  --glow-green: var(--shadow-glow-green);
+  --glow-orange: 0 8px 24px rgba(232,197,71,0.35);
+  --glow-purple: 0 8px 24px rgba(154,143,126,0.35);
+  --glow-navy: var(--shadow-md);
+  --area-fill-top: 0.35;
+  --area-fill-bottom: 0.02;
+  --skeleton-fill: linear-gradient(90deg, var(--ink-100) 25%, var(--ink-050) 50%, var(--ink-100) 75%);
+  --skeleton-motion: sp-shimmer 1.4s linear infinite;
+}
+
+/* v2 (style A): surfaces nested in a dark card, striped fills, and the control outline on navy. */
+:root {
+  --navy-text-muted: rgba(255,255,255,0.7); /* small text on nested navy; --navy-text-dim reaches 5.06:1 on navy-700 in this palette */
+  --surface-dark-raised: var(--navy-800); /* rows, lanes and the detail panel inside a dark card */
+  --surface-dark-tile: var(--navy-700); /* tiles and board cards inside a raised dark panel */
+  --border-control-dark: rgba(255,255,255,0.45); /* control outline on navy; 3:1 on navy-900, navy-800 and navy-700 */
+  --track-light: var(--ink-100);
+  --track-dark: rgba(255,255,255,0.14);
+  --stripe-brand: repeating-linear-gradient(-45deg, #D4500C 0 5px, #F0641E 5px 9px); /* @kind color */
+  --stripe-brand-dark: repeating-linear-gradient(-45deg, #D4500C 0 5px, #F0641E 5px 9px); /* @kind color */
+  --hatch-dark: repeating-linear-gradient(-45deg, rgba(255,255,255,0.06) 0 5px, transparent 5px 11px); /* @kind color */
+}
+
+/* Dark theme. Set data-theme="dark" on html, or on any wrapper to make only that region dark.
+   Only the tokens that carry a light surface, or text and lines drawn on one, change here.
+   Fills do not change: brand-500, brand-400, brand-300, brand-700, the blues, the accents, the status fills,
+   the navy card tones, the gradients over a fill and the text-on-* colors are the same in both themes.
+   The ink scale flips: --ink-900 is still the strongest text and --ink-050 the faintest fill. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Neutrals, flipped */
+  --ink-900: #F5F3F0;
+  --ink-800: #E8E4DE;
+  --ink-700: #D9D3CA;
+  --ink-600: #C4BDB1;
+  --ink-500: #ABA395;
+  --ink-400: #8E8576;
+  --ink-300: #62594B;
+  --ink-200: #4A4133;
+  --ink-100: #393224;
+  --ink-050: #2D2518;
+
+  /* Brand text and soft brand fills */
+  --brand-600: #EFA283;
+  --brand-100: #5C250B;
+  --brand-050: #451D0C;
+  --blue-100: #293441;
+
+  /* Soft fills become deep tints */
+  --accent-coral-soft: #442C26;
+  --accent-green-soft: #28342B;
+  --accent-orange-soft: #40350C;
+  --accent-purple-soft: #332818;
+  --accent-teal-soft: #343026;
+  --success-soft: #1D3724;
+  --warning-soft: #3E3412;
+  --danger-soft: #4E2621;
+  --info-soft: #293441;
+
+  /* Status text becomes a light tint */
+  --success-text: #88D29B;
+  --warning-text: #E5C142;
+  --danger-text: #FF8B7C;
+  --info-text: #94B7E2;
+
+  /* Surfaces, borders, focus */
+  --grad-page: linear-gradient(180deg, #2A2823 0%, #2A2823 40%, #2A2823 100%);
+  --text-heading: var(--ink-900);
+  --text-body: var(--ink-600);
+  --text-muted: var(--ink-500);
+  --text-on-inverse: #171613;
+  --surface-page: #2A2823;
+  --surface-card: #33302A;
+  --surface-raised: #3D3A33;
+  --surface-sunken: #24221D;
+  --surface-control: #24221D;
+  --surface-inverse: var(--ink-900);
+  --surface-glass: rgba(51,48,42,0.65);
+  --glass-rgb: 51,48,42;
+  --border-subtle: rgba(243,239,230,0.45);
+  --border-default: rgba(243,239,230,0.6);
+  --border-control: var(--ink-400);
+  --border-glass: rgba(255,255,255,0.12);
+  --focus-ring: 0 0 0 2px #2A2823, 0 0 0 4px var(--brand-600);
+  --track-light: var(--ink-100);
+  --skeleton-fill: var(--ink-100);
+}
+[data-theme="dark"][data-gradients], [data-theme="dark"] [data-gradients], [data-gradients] [data-theme="dark"] {
+  --skeleton-fill: linear-gradient(90deg, var(--ink-100) 25%, var(--ink-050) 50%, var(--ink-100) 75%);
+}
+
+/* Dark theme: shadows are near-black and stronger, because a soft blue shadow does not show on a dark page. */
+[data-theme="dark"] {
+  --shadow-xs: 0 0px 0px rgba(0,0,0,0);
+  --shadow-sm: 0 0px 0px rgba(0,0,0,0);
+  --shadow-md: 0 0px 0px rgba(0,0,0,0);
+  --shadow-lg: 0 0px 0px rgba(0,0,0,0);
+  --shadow-inner-glass: inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+
+@keyframes sp-fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes sp-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sp-scale-in { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+@keyframes sp-spin { to { transform: rotate(360deg); } }
+@keyframes sp-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes sp-shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+@keyframes sp-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes sp-bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes sp-draw { from { stroke-dashoffset: var(--draw-len, 600); } to { stroke-dashoffset: 0; } }
+@keyframes sp-toast-in { from { opacity: 0; transform: translateY(12px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+/* Reduced motion (MOTION.md §6). Every page that loads the tokens gets this.
+   It covers the sp-* keyframes and every CSS transition. Keyframes of your own and motion run by script are not
+   covered: check the setting there, as AnimatedCounter and reference/hero-stack.js do. */
+@media (prefers-reduced-motion: reduce) {
+  /* Entrances keep their fade and lose their movement. */
+  @keyframes sp-fade-up { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sp-scale-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sp-toast-in { from { opacity: 0; } to { opacity: 1; } }
+  /* Loops stand still. */
+  @keyframes sp-spin { from, to { transform: none; } }
+  @keyframes sp-pulse { from, to { opacity: 1; } }
+  @keyframes sp-shimmer { from, to { background-position: 0 0; } }
+  @keyframes sp-float { from, to { transform: none; } }
+  /* Charts are drawn at once. */
+  @keyframes sp-bar-grow { from, to { transform: scaleY(1); } }
+  @keyframes sp-draw { from, to { stroke-dashoffset: 0; } }
+  /* Sweeps, fills and hover moves jump to their end state. 0.01ms, not 0, so transitionend still fires. */
+  *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+}
+
+</style>
+<script src="056316a9-5a4a-4a68-9de0-8c15386d5fb0" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="2cdf3533-ae9d-4745-8d73-5eefe2416125" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="ea094b39-4974-45a9-bb3c-458fcf2a49d8" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="957a94dc-b093-408a-9ad7-f61b012ec86f"></script>
+<script src="5b5d0f44-3895-4f48-840c-9bc8426ee63d"></script>
+<script src="661ac636-7890-4ee4-b860-91fc26516fa5"></script>
+<script src="6d0560e1-9e49-498f-83c6-8bdf2749fd39"></script>
+<style>
+html{scroll-behavior:smooth}html,body{margin:0;min-height:100%}
+body{background:var(--surface-page);font-family:var(--font-sans);color:var(--text-body)}
+*{box-sizing:border-box}
+a{color:var(--brand-600);text-decoration:none}a:hover{color:var(--brand-700)}
+@keyframes bb-travel{from{transform:translateX(0)}to{transform:translateX(calc(100% - 12px))}}
+@keyframes bb-draw{from{stroke-dashoffset:133}to{stroke-dashoffset:0}}
+.bb-lift{transition:transform var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+.bb-lift:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.bb-codecopy:hover{background:rgba(255,255,255,0.2)!important;color:#fff!important}
+.bb-navlink{display:flex;align-items:center;gap:9px;padding:6px 11px;border-radius:min(9px, var(--radius-max));font-size:12.5px;font-weight:600;color:var(--ink-500);cursor:pointer;transition:all var(--dur-fast) var(--ease-out);border:none;background:none;font-family:var(--font-sans);text-align:left;width:100%}
+.bb-navlink:hover{background:var(--ink-050);color:var(--ink-800)}
+.bb-navlink[data-on="1"]{background:var(--brand-500);color:var(--text-on-brand)}
+.bb-navlink[data-on="1"] .bb-dot{background:#fff;opacity:.9}
+.bb-theme{display:flex;gap:2px;padding:2px;margin-bottom:14px;background:var(--ink-050);border:1px solid var(--border-subtle);border-radius:var(--radius-pill)}
+.bb-theme button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:28px;border:none;border-radius:var(--radius-pill);background:transparent;color:var(--ink-500);font-family:var(--font-sans);font-size:11.5px;font-weight:600;cursor:pointer;transition:all var(--dur-fast) var(--ease-out)}
+.bb-theme button:hover{color:var(--ink-800)}
+.bb-theme button[aria-pressed="true"]{background:var(--surface-raised);color:var(--ink-900);box-shadow:var(--shadow-xs)}
+.bb-dot{width:5px;height:5px;border-radius:50%;background:var(--ink-300);flex-shrink:0}
+.bb-scroll::-webkit-scrollbar{width:6px}.bb-scroll::-webkit-scrollbar-thumb{background:var(--ink-200);border-radius:var(--radius-pill)}
+div > input:not([type='range']):focus-visible{border-color:transparent !important}div > input:not([type='range']):focus-visible,input[type='range']:not(.sp-slider):focus-visible{outline:2px solid transparent;outline-offset:2px;box-shadow:var(--focus-ring) !important}[contenteditable]:focus-visible{box-shadow:inset 0 0 0 2px var(--brand-600) !important}
+::selection{background:var(--brand-100);color:var(--ink-900)}
+.bb-entry{min-width:0}
+@media (max-width:1000px){.bb-nav{position:static;width:auto;height:auto;bottom:auto;border-right:none;border-bottom:1px solid var(--border-subtle)}.bb-main{margin-left:0!important;padding:20px 18px 80px!important}}
+@media print{.bb-theme{display:none!important}.bb-nav,.bb-topbar{display:none!important}.bb-main{margin-left:0!important;padding:0!important}.bb-section{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){@keyframes bb-travel{from,to{transform:translateX(calc(100% - 12px))}}@keyframes bb-draw{from,to{stroke-dashoffset:0}}}
+</style>
+</head><body><div id="root"></div>
+<script type="text/babel" src="123d2a32-bbbf-4cf4-80e0-2fea0ed74c06"></script>
+<script type="text/babel" src="57ba2ec2-d5ed-4fdd-b12a-43084414a63c"></script>
+<script type="text/babel" src="45f3ebee-6768-4d60-a153-de20e16e09f9"></script>
+<script type="text/babel" src="bb5456f5-abc0-44e8-92d6-6bfef4ea00d6"></script>
+<script type="text/babel" src="a69b1506-1b58-4bb3-b250-1229ab9a259b"></script>
+<script type="text/babel" src="ae1d98eb-a266-4b59-8b60-314cda821e2b"></script>
+<script type="text/babel">
+(function(){
+const { SearchCtx, ThemeCtx, CopyToaster, Panel, panel, Ic, fireCopy } = window.BB;
+
+const NAV = [
+  ['Overview', [['overview', 'Overview']]],
+  ['Foundations', [['brand', 'Brand & Voice'], ['color', 'Color'], ['type', 'Typography'], ['space', 'Space & Elevation'], ['layout', 'Layout'], ['icons', 'Iconography'], ['motion', 'Motion']]],
+  ['Components', [['forms', 'Forms & Controls'], ['display', 'Surfaces & Display'], ['data', 'Lists, Detail & Boards'], ['feedback', 'Feedback & Status'], ['nav', 'Navigation'], ['charts', 'Charts']]],
+  ['Patterns', [['patterns', 'Page Recipe (v2)'], ['migrate', 'Moving v1 to v2']]],
+  ['Handoff', [['a11y', 'Accessibility'], ['tokens', 'Token Index'], ['handoff', 'Building With This']]],
+];
+const ALL_IDS = NAV.flatMap(([, items]) => items.map(i => i[0]));
+
+function Hero() {
+  const ref = React.useRef(null);
+  // The stack of pages is drawn and moved by hero-stack.js.
+  React.useEffect(() => (window.SPHeroStack && ref.current ? window.SPHeroStack.mount(ref.current) : undefined), []);
+  const stat = (n, l) => (
+    <div><div style={{ fontSize: 24, fontWeight: 800, letterSpacing: '-0.02em', color: '#fff', fontVariantNumeric: 'tabular-nums' }}>{n}</div><div style={{ fontSize: 11, color: 'rgba(255,255,255,0.55)', marginTop: 1 }}>{l}</div></div>
+  );
+  return (
+    <section id="overview" className="bb-section" style={{ scrollMarginTop: 86, marginBottom: 44 }}>
+      <div style={{ position: 'relative', borderRadius: 'var(--radius-xl)', overflow: 'hidden', background: 'var(--navy-900)', boxShadow: 'var(--shadow-lg)' }}>
+        <div ref={ref} style={{ position: 'absolute', inset: 0 }}></div>
+        <div style={{ position: 'relative', padding: '46px 44px 40px', pointerEvents: 'none' }}>
+          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.7)' }}>Design Reference Sheet &amp; Brand Book · v2, style A · Dossier</div>
+          <div style={{ fontSize: 46, fontWeight: 800, letterSpacing: '-0.025em', color: '#fff', margin: '8px 0 6px', lineHeight: 1 }}>SaaS<span style={{ color: 'var(--brand-300)' }}>Pro</span></div>
+          <div style={{ fontSize: 14.5, lineHeight: 1.6, color: 'rgba(255,255,255,0.68)', maxWidth: 560, textWrap: 'pretty' }}>Every colour, type role, spacing step, shadow, motion rule and component — live, interactive, and specified tightly enough to build a full application from this page alone. Version 2 keeps the shell, colours, type, controls and badges of v1 and changes what is inside the page.</div>
+          <div style={{ display: 'flex', gap: 34, marginTop: 26, flexWrap: 'wrap' }}>
+            {stat('194', 'design tokens')}{stat('55', 'components')}{stat('38', 'icons')}{stat('10', 'keyframes')}{stat('6', 'reference screens')}
+          </div>
+        </div>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 14, marginTop: 16 }}>
+        {[
+          ['Numbers first', 'The data is the interface. Type hierarchy exists to make a KPI legible in under a second.'],
+          ['Two worlds, one page', 'Light glass chrome and white KPI panels; dark navy cards for dense data. Inside a navy card, depth comes from two raised navy tones, never a third card style.'],
+          ['Colour means something', 'Brand colour is identity. Semantic colours are status. Neutrals do the reading work.'],
+          ['Soft physics', 'Everything floats: wide ink-tinted shadows, generous radii, lift on hover. Nothing is harsh.'],
+          ['Group, don’t scatter', 'Numbers that describe the same thing share one panel. A list and the thing you picked from it share one card.'],
+        ].map(([t, d], i) => (
+          <Panel key={t} pad={17}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 7 }}>
+              <span style={{ display: 'grid', placeItems: 'center', width: 24, height: 24, borderRadius: 'min(8px, var(--radius-max))', background: ['var(--brand-500)', 'var(--accent-coral)', 'var(--accent-green)', 'var(--accent-purple)', 'var(--accent-orange)'][i], color: ['var(--text-on-brand)', 'var(--text-on-coral)', 'var(--text-on-green)', 'var(--text-on-purple)', 'var(--text-on-orange)'][i], fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 600 }}>{i + 1}</span>
+              <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink-900)' }}>{t}</span>
+            </div>
+            <div style={{ fontSize: 12.5, lineHeight: 1.6, color: 'var(--ink-600)', textWrap: 'pretty' }}>{d}</div>
+          </Panel>
+        ))}
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 14, marginTop: 14 }}>
+        <Panel pad={18}>
+          <div style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--brand-600)' }}>Version 2 · style A, “Evolve” · November 2026</div>
+          <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--ink-900)', margin: '6px 0 8px' }}>What changed</div>
+          <ul style={{ margin: 0, paddingLeft: 16, fontSize: 12.5, lineHeight: 1.7, color: 'var(--ink-600)' }}>
+            <li>Cards and panels go from 18px to 24px.</li>
+            <li>A row of stat cards becomes one grouped KPI panel.</li>
+            <li>The main list, table or board moves into a navy card with a notched tab cutout.</li>
+            <li>Inside it: compact 40px rows, a detail panel, or board lanes, on two raised navy tones.</li>
+            <li>12 new components, 14 new tokens, 12 new icons, dark variants of Button, IconButton and Select.</li>
+          </ul>
+          <div style={{ display: 'flex', gap: 14, marginTop: 10, fontSize: 12, fontWeight: 600 }}><a href="#data">The new components</a><a href="#patterns">The page recipe</a></div>
+        </Panel>
+        <Panel pad={18}>
+          <div style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>Same as v1</div>
+          <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--ink-900)', margin: '6px 0 8px' }}>What stayed</div>
+          <ul style={{ margin: 0, paddingLeft: 16, fontSize: 12.5, lineHeight: 1.7, color: 'var(--ink-600)' }}>
+            <li>The shell: brand Topbar, glass Sidebar, Dock.</li>
+            <li>Every colour and both typefaces. No new hues.</li>
+            <li>10px controls, 6px badges, 800-weight numbers.</li>
+            <li>IconTile colours, motion, focus ring.</li>
+            <li>Every v1 component and prop. A v1 page still reads as SaaS Pro.</li>
+          </ul>
+          <div style={{ display: 'flex', gap: 14, marginTop: 10, fontSize: 12, fontWeight: 600 }}><a href="#migrate">Moving a v1 page to v2</a></div>
+        </Panel>
+      </div>
+    </section>
+  );
+}
+
+const THEMES = [
+  ['light', 'Light', <g><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></g>],
+  ['dark', 'Dark', <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" />],
+];
+
+function Nav({ active, q, setQ, theme, setTheme }) {
+  const go = id => { const el = document.getElementById(id); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 74, behavior: 'smooth' }); };
+  return (
+    <aside className="bb-nav bb-scroll" style={{ position: 'fixed', top: 0, left: 0, bottom: 0, width: 246, overflowY: 'auto', padding: '18px 14px 30px', background: 'rgba(var(--glass-rgb),0.68)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', borderRight: '1px solid var(--border-subtle)', zIndex: 50 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '4px 8px 14px' }}>
+        <span style={{ display: 'grid', placeItems: 'center', width: 30, height: 30, borderRadius: 'min(10px, var(--radius-max))', background: 'var(--brand-500)', color: 'var(--text-on-brand)', fontWeight: 800, fontSize: 14 }}>S</span>
+        <span style={{ fontSize: 15, fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--ink-900)' }}>SaaS<span style={{ color: 'var(--brand-500)' }}>Pro</span></span>
+      </div>
+      <div style={{ position: 'relative', marginBottom: 14 }}>
+        <span style={{ position: 'absolute', left: 11, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', display: 'grid' }}>{Ic.search(14)}</span>
+        <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search the system…"
+          style={{ width: '100%', background: 'var(--surface-control)', border: '1px solid var(--border-control)', borderRadius: 'var(--radius-pill)', padding: '8px 12px 8px 32px', fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-800)', outline: 'none' }} />
+      </div>
+      <div className="bb-theme" role="group" aria-label="Theme">
+        {THEMES.map(([k, label, icon]) => (
+          <button key={k} type="button" aria-pressed={theme === k ? 'true' : 'false'} onClick={() => setTheme(k)} title={label + ' theme'}>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg>{label}
+          </button>
+        ))}
+      </div>
+      {NAV.map(([group, items]) => (
+        <div key={group} style={{ marginBottom: 14 }}>
+          <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', padding: '0 11px 6px' }}>{group}</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+            {items.map(([id, label]) => (
+              <button key={id} className="bb-navlink" data-on={active === id ? '1' : '0'} onClick={() => go(id)}>
+                <span className="bb-dot"></span>{label}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div style={{ borderTop: '1px solid var(--border-subtle)', margin: '4px 8px 0', paddingTop: 12, fontSize: 11, lineHeight: 1.6, color: 'var(--text-muted)' }}>
+        Derived from a single inspiration image. Full standards in <code style={{ fontFamily: 'var(--font-mono)' }}>DESIGN.md</code> and <code style={{ fontFamily: 'var(--font-mono)' }}>MOTION.md</code>.
+      </div>
+    </aside>
+  );
+}
+
+function App() {
+  const [q, setQ] = React.useState('');
+  const [active, setActive] = React.useState('overview');
+  const [theme, setThemeState] = React.useState(() => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'));
+  // The attribute is set first, so parts that read a token's value while they render get the new one.
+  const setTheme = t => { document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('sp-theme', t); } catch (e) {} setThemeState(t); };
+  React.useEffect(() => {
+    const onScroll = () => {
+      let cur = ALL_IDS[0];
+      for (const id of ALL_IDS) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= 140) cur = id; }
+      setActive(cur);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [q]);
+  React.useEffect(() => {
+    if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.from('.bb-section', { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out', stagger: 0.04 });
+    }
+  }, []);
+  const F = window.BBFoundations, M = window.BBMotion, A = window.BBComponentsA, B = window.BBComponentsB, P = window.BBPatterns;
+  return (
+    <ThemeCtx.Provider value={theme}><SearchCtx.Provider value={q}>
+      <Nav active={active} q={q} setQ={setQ} theme={theme} setTheme={setTheme} />
+      <main className="bb-main" style={{ marginLeft: 246, padding: '30px 34px 100px', maxWidth: 1360 }}>
+        <Hero />
+        <P.RefBrand />
+        <F.RefColor />
+        <F.RefType />
+        <F.RefSpace />
+        <F.RefLayout />
+        <F.RefIcons />
+        <M.RefMotion />
+        <A.RefFormsDisplay />
+        <B.RefFeedbackNavCharts />
+        <P.RefPatterns />
+        <P.RefA11y />
+        <P.RefTokens />
+        <P.RefHandoff />
+        <div style={{ fontSize: 11.5, color: 'var(--text-muted)', borderTop: '1px solid var(--border-subtle)', paddingTop: 16, lineHeight: 1.7 }}>
+          SaaS Pro Dossier Design System · Design Reference Sheet &amp; Brand Book. Every value on this page is live from <code style={{ fontFamily: 'var(--font-mono)' }}>styles.css</code> and the compiled component bundle — what you see is what ships.
+        </div>
+      </main>
+      <CopyToaster />
+    </SearchCtx.Provider></ThemeCtx.Provider>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+})();
+</script>
+
+</body></html>

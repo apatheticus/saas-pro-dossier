@@ -1,0 +1,29 @@
+{
+"ext_resources": [],
+"page_order": [],
+"entries": [
+  {"uuid":"056316a9-5a4a-4a68-9de0-8c15386d5fb0","mime":"text/javascript","compressed":true,"file":"../saaspro-dossier/vendor/react.development.js","sha256":"28348fef6cb0ed8b2ceeb22deaf824428fd13875d84c73d38f77dd216fc24e7f"},
+  {"uuid":"957a94dc-b093-408a-9ad7-f61b012ec86f","mime":"text/javascript","compressed":true,"file":"../saaspro-dossier/vendor/gsap.min.js","sha256":"28033e449a31ebcc396e5be8b13b63152bf03094288fb5867034321927bce087"},
+  {"uuid":"5b5d0f44-3895-4f48-840c-9bc8426ee63d","mime":"text/javascript","compressed":true,"file":"../saaspro-dossier/reference/hero-stack.js","sha256":"39774cdf2d318c4ccfc75c9a94270cba6398a17a13e55d5e5da4c0d8a1687a60"},
+  {"uuid":"2cdf3533-ae9d-4745-8d73-5eefe2416125","mime":"text/javascript","compressed":true,"file":"../saaspro-dossier/vendor/react-dom.development.js","sha256":"f9044a5e9c39db8bb1a204dff924e526ec0a621e695bb69de1035811be8709e4"},
+  {"uuid":"ea094b39-4974-45a9-bb3c-458fcf2a49d8","mime":"text/javascript","compressed":true,"file":"../saaspro-dossier/vendor/babel.min.js","sha256":"2623a9e22809915ce789b4461154e277ddce520d5a4320c14d44332a5d0dcea0"},
+  {"uuid":"bb5456f5-abc0-44e8-92d6-6bfef4ea00d6","mime":"application/javascript","compressed":true,"file":"src/bb-components-a.jsx","sha256":"20d54d7e528d8a78cb91a6fe4f79ec6c7b03265d824733502c3ecedd6a501ea1"},
+  {"uuid":"a69b1506-1b58-4bb3-b250-1229ab9a259b","mime":"application/javascript","compressed":true,"file":"src/bb-components-b.jsx","sha256":"e4361280b2a91a5aba30301aa5bbf394b52c5250c912809dfa597a102f555231"},
+  {"uuid":"123d2a32-bbbf-4cf4-80e0-2fea0ed74c06","mime":"application/javascript","compressed":true,"file":"src/bb-core.jsx","sha256":"5f86d82ad424226ae9e5f2a39a7c6988bf5c20d0b7968f8f80174bea15826f6d"},
+  {"uuid":"6d0560e1-9e49-498f-83c6-8bdf2749fd39","mime":"application/javascript","compressed":true,"file":"generated/icons.js","sha256":"96684c8f57ae508901547e598f07c18aaa7a0ce5276ca088671ef96d8e6dfadf"},
+  {"uuid":"ae1d98eb-a266-4b59-8b60-314cda821e2b","mime":"application/javascript","compressed":true,"file":"src/bb-patterns.jsx","sha256":"8e85d09c7be013c417000930548dd368735e99edfd6d5b34ceebe41363712e18"},
+  {"uuid":"57ba2ec2-d5ed-4fdd-b12a-43084414a63c","mime":"application/javascript","compressed":true,"file":"src/bb-foundations.jsx","sha256":"6233a7e1ebf6f341e19d355d4a8d39e1016928537d2142fedd109f9ce1ed4cb7"},
+  {"uuid":"45f3ebee-6768-4d60-a153-de20e16e09f9","mime":"application/javascript","compressed":true,"file":"src/bb-motion.jsx","sha256":"db09651ace55a02dc87bee6d7280bd7b08307b8c1944390139f4a918ebba43d7"},
+  {"uuid":"661ac636-7890-4ee4-b860-91fc26516fa5","mime":"application/javascript","compressed":true,"file":"generated/ds-bundle.js","sha256":"909e7d9e3621c36089603ebd2c9cd688e01d2ad40462c7d7b478a9f2a9e51bd0"},
+  {"uuid":"ea1db4b5-cfac-4e9d-ae32-c88331c52f65","mime":"font/woff2","compressed":false,"file":"../saaspro-dossier/fonts/jetbrains-mono-cyrillic-ext.woff2","sha256":"9343de2ca5d9549f792e7962375af8efb0f320c7643bfd36c884b5a30e5c396f"},
+  {"uuid":"8eef0f8d-b55e-4886-b446-ffaedb51981a","mime":"font/woff2","compressed":false,"file":"../saaspro-dossier/fonts/jetbrains-mono-cyrillic.woff2","sha256":"4995a9a43ac659ec32fcd8b463755cd6a07b31a6e6b3894a6a153b661cf490e2"},
+  {"uuid":"e6de3065-2761-4812-bb03-6010a2843fc6","mime":"font/woff2","compressed":false,"file":"../saaspro-dossier/fonts/jetbrains-mono-greek.woff2","sha256":"49c3da6c9a2b279b0f1f860f5cfb1f5dc38d88a5c7be9c9b1837bbc4e3db6111"},
+  {"uuid":"10907f53-2425-4eec-ac05-00c004de791c","mime":"font/woff2","compressed":false,"file":"../saaspro-dossier/fonts/jetbrains-mono-vietnamese.woff2","sha256":"d44eb1936043a56038eb02dd70b243f379bef65783f94ec12f277550720411f1"},
+  {"uuid":"bb615046-05c3-46a5-8f87-1391211a6b93","mime":"font/woff2","compressed":false,"file":"../saaspro-dossier/fonts/jetbrains-mono-latin-ext.woff2","sha256":"9c38cb2d0d2d93c1ee6e21fa78db76f13ea7e15e15cc64214c7ca89b6aaa35c4"},
+  {"uuid":"d304159c-eefd-4bbd-b000-b75d5440228d","mime":"font/woff2","compressed":false,"file":"../saaspro-dossier/fonts/jetbrains-mono-latin.woff2","sha256":"2c32b9b3ee358c119e210f6f5195f9bd34894d78a785ff2e95d60e718e400af4"},
+  {"uuid":"cb92af42-c01f-42bb-bc1a-4cb8c93334df","mime":"font/woff2","compressed":false,"file":"../saaspro-dossier/fonts/plus-jakarta-sans-cyrillic-ext.woff2","sha256":"a16f29d7d2a21a4f9b3249a82eb2725ed5bdb91500dfb5c4758977de27477f20"},
+  {"uuid":"69bce071-c9bc-471f-aee2-82d6567a50a8","mime":"font/woff2","compressed":false,"file":"../saaspro-dossier/fonts/plus-jakarta-sans-vietnamese.woff2","sha256":"5c913fc1b1f86f4b475e5df45a796aa480d1f7f0891ed6f1a5991d6d1be887c3"},
+  {"uuid":"ef174cd0-4046-472d-a809-1ea69ffd2afa","mime":"font/woff2","compressed":false,"file":"../saaspro-dossier/fonts/plus-jakarta-sans-latin-ext.woff2","sha256":"0303e02b53b0298fb26a0193941a2e8754f0f9a9fce50d90b178d8da3424873f"},
+  {"uuid":"d25d35c1-56cd-40b9-9b6c-db02e5e2d809","mime":"font/woff2","compressed":false,"file":"../saaspro-dossier/fonts/plus-jakarta-sans-latin.woff2","sha256":"cd8db90cd950e26bc8761f65d323588bd5cd112d326d6d322bc7c8ea86771215"}
+]
+}

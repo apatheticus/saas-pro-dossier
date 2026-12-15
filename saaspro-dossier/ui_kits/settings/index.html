@@ -1,0 +1,274 @@
+<!-- @dsCard group="Settings" viewport="1340x900" name="Settings" subtitle="A navy index of areas beside a light editor card" -->
+<!-- @startingPoint section="Screens" subtitle="Settings index with a light editor" viewport="1340x900" -->
+<meta charset="utf-8">
+<script src="../../theme.js"></script>
+<title>SaaS Pro Dossier — Settings</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../vendor/react.development.js"></script>
+<script src="../../vendor/react-dom.development.js"></script>
+<script src="../../vendor/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="../icons.js"></script>
+<style>
+html,body{margin:0;min-height:100%;}
+body{background:var(--surface-page);font-family:var(--font-sans);}
+a{color:var(--brand-600);} a:hover{color:var(--brand-700);}
+</style>
+<div id="root"></div>
+<script type="text/babel">
+const NS = window['SaaSProDesignSystem_a02003'];
+const I = window.SPIcons;
+const mono = { fontFamily: 'var(--font-mono)', fontVariantNumeric: 'tabular-nums' };
+
+// The app frame every kit shares: brand top bar, glass sidebar, floating dock.
+function Frame({ active, dock, children }) {
+  const { Topbar, Sidebar, Dock, SearchInput, IconButton, Avatar } = NS;
+  const [route, setRoute] = React.useState(active);
+  return (
+    <div style={{ maxWidth: 1340, margin: '0 auto', padding: '26px 24px 90px' }}>
+      <div style={{ borderRadius: 'var(--radius-xl)', overflow: 'clip', boxShadow: 'var(--shadow-lg)', border: '1px solid var(--border-glass)', background: 'var(--surface-page)' }}>
+        <Topbar
+          center={<SearchInput glass placeholder="Search…" style={{ minWidth: 320 }} />}
+          right={<>
+            <IconButton variant="glass" label="Notifications">{I.bell()}</IconButton>
+            <IconButton variant="glass" label="Settings">{I.gear()}</IconButton>
+            <Avatar name="John Doe" size={34} ring />
+          </>} />
+        <div style={{ display: 'flex' }}>
+          <Sidebar active={route} onSelect={setRoute} width={216}
+            items={[
+              { label: 'Overview', icon: I.home() }, { label: 'Analytics', icon: I.chart() }, { label: 'Customers', icon: I.users() },
+              { label: 'Products', icon: I.box() }, { label: 'Orders', icon: I.orders(), badge: 4 }, { label: 'Settings', icon: I.gear() },
+            ]}
+            footer={
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 8px' }}>
+                <Avatar name="John Doe" size={34} status="online" />
+                <div>
+                  <div style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--ink-800)' }}>John Doe</div>
+                  <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>Admin</div>
+                </div>
+              </div>
+            } />
+          <main style={{ flex: 1, minWidth: 0, padding: '22px 24px 64px', display: 'flex', flexDirection: 'column', gap: 18 }}>{children}</main>
+        </div>
+      </div>
+      {dock && (
+        <div style={{ position: 'fixed', left: '50%', bottom: 18, transform: 'translateX(-50%)', zIndex: 40 }}>
+          <Dock active={dock} items={[
+            { label: 'Home', icon: I.home(20) }, { label: 'Stats', icon: I.chart(20) }, { label: 'Products', icon: I.box(20) },
+            { label: 'Team', icon: I.users(20) }, { label: 'Settings', icon: I.gear(20) },
+          ]} />
+        </div>
+      )}
+    </div>
+  );
+}
+// Page head: 26px/800 title, one muted line, actions on the right (DESIGN.md §8, step 1).
+function Head({ title, sub, children }) {
+  return (
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 16 }}>
+      <div>
+        <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'calc(26px * var(--display-scale))', fontWeight: 'var(--display-weight)', letterSpacing: 'var(--display-tracking)', textTransform: 'var(--display-case)', color: 'var(--ink-900)', lineHeight: 1.15 }}>{title}</h1>
+        {sub && <div style={{ marginTop: 4, fontSize: 13, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>{sub}</div>}
+      </div>
+      {children && <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>{children}</div>}
+    </div>
+  );
+}
+// Foot of a navy card: a dim count line on the left, a dark Button on the right (§8, step 5).
+function Foot({ left, children }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginTop: 14, padding: '0 8px', minHeight: 32, fontSize: 12.5, color: 'var(--navy-text-muted)' }}>
+      <span>{left}</span>{children}
+    </div>
+  );
+}
+const h14 = { fontSize: 14, fontWeight: 700, color: '#fff' };
+const right = { textAlign: 'right' };
+const date = { fontVariantNumeric: 'tabular-nums' };
+const line = { height: 1, background: 'var(--border-subtle)', border: 0, margin: 0 };
+const INVOICES = [['INV-0526', 'May 1, 2026', '299.00'], ['INV-0426', 'Apr 1, 2026', '299.00'], ['INV-0326', 'Mar 1, 2026', '249.00']];
+function PayRow() {
+  const { IconTile, Button } = NS;
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+      <IconTile color="navy" size={40}>{I.card(17)}</IconTile>
+      <div style={{ flex: 1 }}>
+        <div style={{ fontWeight: 600, fontSize: 13, color: 'var(--ink-900)', ...mono }}>•••• 4242</div>
+        <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>Expires 04/27</div>
+      </div>
+      <Button variant="outline" size="sm">Update</Button>
+    </div>
+  );
+}
+function ProfileForm() {
+  const { Avatar, Button, Input, Textarea } = NS;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+        <Avatar name="John Doe" size={56} ring />
+        <div style={{ display: 'flex', gap: 8 }}><Button variant="outline" size="sm">Change photo</Button><Button variant="ghost" size="sm">Remove</Button></div>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+        <Input label="First name" defaultValue="John" /><Input label="Last name" defaultValue="Doe" />
+      </div>
+      <Input label="Email" defaultValue="john@saaspro.io" prefix={I.mail(14)} />
+      <Textarea label="Bio" rows={3} placeholder="A line about you" />
+    </div>
+  );
+}
+
+const { Button, Select, Input, Switch, Checkbox, Radio, Slider, Card, Badge, IconTile, SegmentBar, NotchedCard, ListRow, Tile, Stepper, FileUpload, Alert, RaisedPanel, Stat, Toast } = NS;
+const AREAS = {
+  Personal: [
+    { key: 'Profile', icon: I.users, color: 'brand', sub: 'John Doe · john@saaspro.io', badge: ['success', 'Complete'], about: 'How you appear to your team.' },
+    { key: 'Notifications', icon: I.bell, color: 'orange', sub: '3 alerts on · email, in-app', badge: ['brand', '3 on'], about: 'What we tell you about, and where.' },
+    { key: 'Security', icon: I.shield, color: 'coral', sub: 'Password set · two-factor off', badge: ['warning', 'Review'], about: 'How you sign in.' },
+  ],
+  Workspace: [
+    { key: 'General', icon: I.home, color: 'purple', sub: 'SaaSPro HQ · Eastern time', badge: ['success', 'Complete'], about: 'Shared by everyone in SaaSPro HQ.' },
+    { key: 'Billing', icon: I.card, color: 'green', sub: 'Pro · 18 of 25 seats', badge: ['brand', 'Pro'], about: 'Your plan, seats and how you pay.' },
+    { key: 'Data', icon: I.cloud, color: 'brand', sub: 'Last export May 12', badge: ['neutral', 'Idle'], about: 'Bring data in, or take it out.' },
+    { key: 'Danger zone', icon: I.flag, color: 'coral', sub: 'Delete this workspace', badge: ['danger', 'Careful'], about: 'These cannot be undone.' },
+  ],
+};
+
+function Editor({ k }) {
+  if (k === 'Profile') return <ProfileForm />;
+  if (k === 'Notifications') return (
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <Switch label="Real-time order alerts" defaultChecked /><Switch label="Weekly revenue digest" defaultChecked />
+        <Switch label="Server status changes" defaultChecked /><Switch label="Product updates" />
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div style={{ display: 'flex', gap: 18 }}><Checkbox label="Email" defaultChecked /><Checkbox label="In-app" defaultChecked /><Checkbox label="SMS" /></div>
+        <Slider label="Alert threshold" defaultValue={75} unit="%" />
+        <Alert status="info" title="Quiet hours">Notifications pause from 10 PM to 7 AM.</Alert>
+      </div>
+    </div>
+  );
+  if (k === 'Security') return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <Alert status="warning" title="Two-factor is off">Turn it on to protect this account.</Alert>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+        <Input label="New password" type="password" placeholder="8+ characters" prefix={I.lock(14)} />
+        <Input label="Repeat password" type="password" placeholder="Same again" prefix={I.lock(14)} />
+      </div>
+      <Switch label="Two-factor authentication" />
+    </div>
+  );
+  if (k === 'General') return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+        <Input label="Workspace name" defaultValue="SaaSPro HQ" />
+        <Select label="Timezone" options={['UTC−05:00 Eastern', 'UTC+00:00 GMT', 'UTC+05:30 IST']} />
+      </div>
+      <div>
+        <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--ink-700)', marginBottom: 8 }}>Theme</div>
+        <Radio options={['Light', 'Auto']} defaultValue="Light" />
+      </div>
+    </div>
+  );
+  if (k === 'Billing') return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, alignItems: 'center' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          <IconTile color="brand" size={44}>{I.zap(19)}</IconTile>
+          <div style={{ flex: 1 }}>
+            <Stat unit="$" value="299" suffix="a month" size={28} />
+            <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 4 }}>Pro plan · renews <span style={date}>Aug 1, 2026</span></div>
+          </div>
+          <Button variant="secondary" size="sm">Upgrade</Button>
+        </div>
+        <SegmentBar label="Seats used" value="18 of 25" percent={72} />
+      </div>
+      <hr style={line} />
+      <PayRow />
+      <hr style={line} />
+      <div>
+        <ListRow header dark={false} columns="120px 84px 70px" title="Invoice"><span>Date</span><span style={right}>Amount</span><span>Status</span></ListRow>
+        {INVOICES.map(v => (
+          <ListRow key={v[0]} dark={false} columns="120px 84px 70px" leading={<IconTile color="navy" size={26}>{I.file(12)}</IconTile>} title={<span style={mono}>{v[0]}</span>}>
+            <span style={date}>{v[1]}</span><span style={{ ...mono, fontWeight: 600, ...right }}>${v[2]}</span><span><Badge status="success">Paid</Badge></span>
+          </ListRow>
+        ))}
+      </div>
+    </div>
+  );
+  if (k === 'Data') return (
+    <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 28 }}>
+      <div>
+        <Stepper steps={['Upload', 'Map fields', 'Review', 'Done']} current={0} style={{ marginBottom: 16 }} />
+        <FileUpload label="Upload CSV or XLSX" hint="Up to 50 MB" multiple accept=".csv,.xlsx" />
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <Select label="Export dataset" options={['Orders', 'Customers', 'Revenue']} />
+        <Radio options={['CSV', 'JSON', 'Excel']} defaultValue="CSV" />
+        <Button variant="outline" icon={I.download(15)} style={{ alignSelf: 'flex-start' }}>Export dataset</Button>
+      </div>
+    </div>
+  );
+  return (
+    <div>
+      <Alert status="danger" title="Delete workspace">This permanently removes all data.</Alert>
+      <div style={{ marginTop: 12 }}><Button variant="danger" size="sm">Delete workspace</Button></div>
+    </div>
+  );
+}
+
+function App() {
+  const [group, setGroup] = React.useState('Personal');
+  const [sel, setSel] = React.useState('Profile');
+  const [saved, setSaved] = React.useState(false);
+  const list = AREAS[group];
+  const a = list.find(x => x.key === sel) || list[0];
+  const pick = g => { setGroup(g); setSel(AREAS[g][0].key); };
+  return (
+    <Frame active="Settings" dock="Settings">
+      <Head title="Settings" sub="SaaSPro HQ · you are an admin" />
+      <div style={{ display: 'grid', gridTemplateColumns: '408px minmax(0, 1fr)', gap: 18, alignItems: 'start' }}>
+        <NotchedCard title="Areas" notchX={104} value={group} onChange={pick} tabs={['Personal', 'Workspace']}>
+          {list.map(x => (
+            <ListRow key={x.key} columns="82px" selected={x.key === a.key} onClick={() => setSel(x.key)}
+              leading={<IconTile color={x.color} size={26}>{x.icon(12)}</IconTile>} title={x.key} subtitle={x.sub}>
+              <span>{x.badge && <Badge status={x.badge[0]}>{x.badge[1]}</Badge>}</span>
+            </ListRow>
+          ))}
+          <RaisedPanel style={{ marginTop: 14 }}>
+            <SegmentBar dark label="Setup, steps done" value="4 of 6" percent={67} />
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 10 }}>
+              <Tile empty label="Turn on two-factor" icon={I.plus(14)} style={{ minHeight: 64 }} />
+              <Tile empty label="Add billing email" icon={I.plus(14)} style={{ minHeight: 64 }} />
+            </div>
+          </RaisedPanel>
+        </NotchedCard>
+
+        <Card padding={24}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <IconTile color={a.color} size={40}>{a.icon(18)}</IconTile>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--ink-900)' }}>{a.key}</div>
+              <div style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 2 }}>{a.about}</div>
+            </div>
+            {a.badge && <Badge status={a.badge[0]}>{a.badge[1]}</Badge>}
+          </div>
+          <hr style={{ ...line, margin: '18px 0' }} />
+          <Editor key={a.key} k={a.key} />
+          {a.key !== 'Danger zone' && (
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
+              <Button variant="outline">Cancel</Button><Button onClick={() => { setSaved(true); setTimeout(() => setSaved(false), 2600); }}>Save changes</Button>
+            </div>
+          )}
+        </Card>
+      </div>
+    {saved && (
+        <div style={{ position: 'fixed', right: 20, bottom: 20, zIndex: 60 }}>
+          <Toast status="success" title="Changes saved" message={a.key + ' was updated.'} onDismiss={() => setSaved(false)} />
+        </div>
+      )}
+    </Frame>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>

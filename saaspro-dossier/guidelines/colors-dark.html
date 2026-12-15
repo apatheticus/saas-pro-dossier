@@ -1,0 +1,24 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Dark Data Cards" subtitle="Navy surfaces for charts and dense data" -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+body{margin:0;padding:18px;background:var(--surface-card);font-family:var(--font-sans);color:var(--ink-800);}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.sw{flex:1;min-width:70px;height:64px;border-radius:min(12px, var(--radius-max));display:flex;flex-direction:column;justify-content:flex-end;padding:8px;box-sizing:border-box;}
+.sw b{font-size:10px;font-weight:700;}
+.sw span{font-size:9px;opacity:0.8;font-family:var(--font-mono);}
+a{color:var(--brand-600);} a:hover{color:var(--brand-700);}
+
+</style>
+
+<div style="display:flex;gap:12px">
+  <div style="flex:1;background:var(--navy-900);border-radius:min(16px, var(--radius-max));padding:14px;border:1px solid var(--navy-line)">
+    <div style="color:var(--navy-text);font-size:13px;font-weight:700">Revenue Overview</div>
+    <div style="color:var(--navy-text-dim);font-size:11px;margin-top:4px">Text dim · rgba(255,255,255,0.55)</div>
+    <div style="height:1px;background:var(--navy-line);margin:10px 0"></div>
+    <div style="color:var(--navy-text-dim);font-size:10px;font-family:var(--font-mono)">--navy-900 #171613 · --navy-line white 12%</div>
+  </div>
+  <div class="sw" style="background:var(--navy-900);color:#fff;max-width:100px"><b>900</b><span>#171613</span></div>
+  <div class="sw" style="background:var(--navy-800);color:#fff;max-width:100px"><b>800</b><span>#26241F</span></div>
+  <div class="sw" style="background:var(--navy-700);color:#fff;max-width:100px"><b>700</b><span>#35322C</span></div>
+</div>

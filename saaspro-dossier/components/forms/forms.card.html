@@ -1,0 +1,48 @@
+<!-- @dsCard group="Components" viewport="700x400" name="Forms" subtitle="Buttons, inputs, selection controls, upload" -->
+<meta charset="utf-8">
+<script src="../../theme.js"></script>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../vendor/react.development.js"></script>
+<script src="../../vendor/react-dom.development.js"></script>
+<script src="../../vendor/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:16px;background:var(--surface-page);font-family:var(--font-sans);} a{color:var(--brand-600);} a:hover{color:var(--brand-700);}</style>
+<div id="root"></div>
+<script type="text/babel">
+const NS = window['SaaSProDesignSystem_a02003'];
+const { Button, IconButton, Input, Select, Checkbox, Radio, Switch, Slider, SearchInput, FileUpload } = NS;
+function Demo() {
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+          <Button variant="primary" glow>Create report</Button>
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="outline">Outline</Button>
+          <Button variant="ghost">Ghost</Button>
+        </div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+          <Button variant="danger" size="sm">Delete</Button>
+          <Button variant="success" size="sm">Approve</Button>
+          <Button variant="primary" size="lg" disabled>Disabled</Button>
+          <IconButton label="Settings" variant="outline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></IconButton>
+        </div>
+        <Input label="Email" placeholder="you@company.com" hint="Work email preferred" />
+        <Select label="Date range" options={['Last 30 days', 'Last 90 days', 'Year to date']} />
+        <SearchInput placeholder="Search orders…" />
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap' }}>
+          <Checkbox label="Weekly report" defaultChecked />
+          <Checkbox label="Alerts" />
+          <Switch label="Real-time" defaultChecked />
+        </div>
+        <Radio options={['Monthly', 'Quarterly']} defaultValue="Monthly" />
+        <Slider label="Alert threshold" defaultValue={75} unit="%" />
+        <FileUpload label="Upload CSV" hint="Drag & drop or click" />
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script>

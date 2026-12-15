@@ -1,0 +1,103 @@
+<!-- @dsCard group="Brand" viewport="1180x900" name="Reference Sheet" subtitle="The complete spec — every token, rule, and component" -->
+<meta charset="utf-8">
+<script src="../theme.js"></script>
+<title>SaaS Pro Dossier — Reference Sheet</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../vendor/react.development.js"></script>
+<script src="../vendor/react-dom.development.js"></script>
+<script src="../vendor/babel.min.js"></script>
+<script src="../vendor/gsap.min.js"></script>
+<script src="hero-stack.js"></script>
+<script src="../_ds_bundle.js"></script>
+<script src="../ui_kits/icons.js"></script>
+<style>
+html{scroll-behavior:smooth;}
+html,body{margin:0;min-height:100%;}
+body{background:var(--surface-page);font-family:var(--font-sans);}
+a{color:var(--brand-600);text-decoration:none;} a:hover{color:var(--brand-700);}
+.sp-ease-demo:hover .sp-ease-dot{transform:translateX(calc(100% + 60px));}
+.ref-toc a{display:inline-block;padding:5px 12px;border-radius:var(--radius-pill);background:rgba(var(--glass-rgb),0.7);border:1px solid var(--border-subtle);font-size:11.5px;font-weight:600;color:var(--ink-600);}
+.ref-toc a:hover{color:var(--brand-600);border-color:var(--brand-300);}
+.ref-theme{position:fixed;top:14px;right:16px;z-index:60;display:flex;gap:2px;padding:2px;background:rgba(var(--glass-rgb),0.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border-default);border-radius:var(--radius-pill);box-shadow:var(--shadow-sm);}
+.ref-theme button{height:28px;padding:0 13px;border:none;border-radius:var(--radius-pill);background:transparent;color:var(--ink-500);font-family:var(--font-sans);font-size:11.5px;font-weight:600;cursor:pointer;transition:all var(--dur-fast) var(--ease-out);}
+.ref-theme button:hover{color:var(--ink-800);}
+.ref-theme button[aria-pressed="true"]{background:var(--fill-brand);color:var(--text-on-brand);}
+@media print{.ref-theme{display:none;}}
+</style>
+<div id="root"></div>
+<script type="text/babel" src="ref-foundations.jsx"></script>
+<script type="text/babel" src="ref-components.jsx"></script>
+<script type="text/babel">
+function Hero() {
+  const ref = React.useRef(null);
+  // The stack of pages is drawn and moved by hero-stack.js.
+  React.useEffect(() => (window.SPHeroStack && ref.current ? window.SPHeroStack.mount(ref.current) : undefined), []);
+  return (
+    <div style={{ position: 'relative', borderRadius: 'var(--radius-xl)', overflow: 'hidden', marginBottom: 18, background: 'var(--navy-900)', boxShadow: 'var(--shadow-lg)' }}>
+      <div ref={ref} style={{ position: 'absolute', inset: 0 }}></div>
+      <div style={{ position: 'relative', padding: '44px 40px', pointerEvents: 'none' }}>
+        <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.7)' }}>Design System Reference · v2, style A · Dossier</div>
+        <div style={{ fontSize: 40, fontWeight: 800, letterSpacing: '-0.02em', color: '#fff', margin: '6px 0 4px' }}>SaaS<span style={{ color: 'var(--brand-300)' }}>Pro</span></div>
+        <div style={{ fontSize: 14, color: 'rgba(255,255,255,0.65)', maxWidth: 520 }}>The complete spec: every color, type role, spacing step, shadow, motion rule, and component — with the canonical usage rules a designer needs to build new pages. v2 keeps the shell, colors, type, controls and badges of v1; what changed is inside the page: 24px cards, grouped KPI panels, and a notched navy card for lists, detail and boards.</div>
+      </div>
+    </div>
+  );
+}
+
+// Light or dark. The choice is kept, and the kits and cards open in it too (theme.js).
+function ThemeSwitch() {
+  const [theme, setTheme] = React.useState(window.SPTheme.get());
+  const pick = t => { window.SPTheme.set(t); setTheme(t); };
+  return (
+    <div className="ref-theme" role="group" aria-label="Theme">
+      {[['light', 'Light'], ['dark', 'Dark']].map(([k, label]) => <button key={k} type="button" aria-pressed={theme === k ? 'true' : 'false'} onClick={() => pick(k)}>{label}</button>)}
+    </div>
+  );
+}
+
+function Toc() {
+  const items = [['Brand & Voice','brand'],['Color','color'],['Typography','type'],['Space & Elevation','space'],['Layout','layout'],['Motion','motion'],
+    ['Buttons','buttons'],['Inputs','inputs'],['Upload','upload'],['Tables','tables'],['Lists & Boards','data'],['Charts','charts'],['KPIs','kpis'],['Feedback','feedback'],['Navigation','nav'],['Identity','identity'],['Empty State','empty'],['Page Recipe','recipe'],['Icons','icons'],['Accessibility','a11y']];
+  return (
+    <nav className="ref-toc ref-section" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 34 }}>
+      {items.map(([label, id]) => <a key={id} href={'#' + id}>{label}</a>)}
+    </nav>
+  );
+}
+
+function Divider({ children }) {
+  return (
+    <div className="ref-section" style={{ display: 'flex', alignItems: 'center', gap: 14, margin: '10px 0 30px' }}>
+      <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--brand-600)' }}>{children}</span>
+      <span style={{ flex: 1, height: 1, background: 'var(--border-default)' }}></span>
+    </div>
+  );
+}
+
+function App() {
+  React.useEffect(() => {
+    if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.from('.ref-section', { opacity: 0, y: 22, duration: 0.55, ease: 'power3.out', stagger: 0.05 });
+    }
+  }, []);
+  const { RefFoundations, RefComponents, RefIcons, RefA11y } = window;
+  return (
+    <div style={{ maxWidth: 1180, margin: '0 auto', padding: '30px 26px 80px' }}>
+      <ThemeSwitch />
+      <Hero />
+      <Toc />
+      <Divider>Part 1 — Foundations</Divider>
+      <RefFoundations />
+      <Divider>Part 2 — Components</Divider>
+      <RefComponents />
+      <Divider>Part 3 — Iconography & Access</Divider>
+      <RefIcons />
+      <RefA11y />
+      <p className="ref-section" style={{ fontSize: 11.5, color: 'var(--text-muted)', margin: '20px 0 0' }}>
+        Full standards: DESIGN.md · MOTION.md · readme.md. Foundation specimens in <code style={{ fontFamily: 'var(--font-mono)' }}>guidelines/</code>; full-page examples in <code style={{ fontFamily: 'var(--font-mono)' }}>ui_kits/</code>.
+      </p>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>

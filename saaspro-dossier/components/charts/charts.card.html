@@ -1,0 +1,46 @@
+<!-- @dsCard group="Components" viewport="700x520" name="Charts" subtitle="Line, bar, donut, sparkline, gauges, counter" -->
+<meta charset="utf-8">
+<script src="../../theme.js"></script>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../vendor/react.development.js"></script>
+<script src="../../vendor/react-dom.development.js"></script>
+<script src="../../vendor/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:16px;background:var(--surface-page);font-family:var(--font-sans);} a{color:var(--brand-600);} a:hover{color:var(--brand-700);}</style>
+<div id="root"></div>
+<script type="text/babel">
+const NS = window['SaaSProDesignSystem_a02003'];
+const { LineChart, BarChart, DonutChart, Sparkline, AnimatedCounter, SegmentGauge, LinearGauge } = NS;
+const { Gauge } = NS;
+const { Card } = NS;
+function Demo() {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: 14 }}>
+        <Card title="Revenue Overview" dark padding={16}>
+          <LineChart dark data={[2000,3400,2800,4560,4000,5600,5200,6800]} labels={['May 1','May 8','May 15','May 22','May 29']} highlight={3} width={340} height={170} yFormat={v => '$' + (v/1000).toFixed(0) + 'K'} />
+        </Card>
+        <Card title="Traffic Sources" dark padding={16}>
+          <DonutChart dark size={120} centerValue="75%" segments={[
+            { label: 'Direct', value: 50 }, { label: 'Organic', value: 30 },
+            { label: 'Referral', value: 15 }, { label: 'Social', value: 5 }]} />
+        </Card>
+      </div>
+      <div style={{ display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap' }}>
+        <Card padding={14}><BarChart data={[12,18,9,22,30,26,34]} labels={['M','T','W','T','F','S','S']} width={230} height={110} /></Card>
+        <Card padding={14}><Sparkline data={[4,6,5,8,7,10,9,12]} width={160} height={48} /></Card>
+        <Card padding={14} style={{ minWidth: 150 }}>
+          <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--ink-500)', marginBottom: 4 }}>Active Users</div>
+          <AnimatedCounter value={1248} style={{ fontSize: 30, color: 'var(--ink-900)' }} />
+        </Card>
+      </div>
+      <div style={{ display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap' }}>
+        <Card padding={14}><Gauge value={87} label="Server health" size={124} /></Card>
+        <Card padding={14}><SegmentGauge value={64} label="CPU load" size={124} color="var(--accent-purple)" /></Card>
+        <Card padding={14} style={{ flex: 1, minWidth: 220 }}><LinearGauge label="API latency budget" value={72} /></Card>
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script>

@@ -1,0 +1,47 @@
+/* SaaS Pro Dossier — spacing, radius, elevation */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-pill: 0px;
+  /* v2 (style A) */
+  --radius-card: var(--radius-xl); /* cards and panels; was 18px in v1 */
+  --radius-row: var(--radius-sm); /* compact list rows */
+  --radius-notch: var(--radius-lg); /* notched tab cutout */
+  --row-h: 40px; /* compact list row height */
+  --row-gap: 4px; /* gap between list rows */
+  --radius-max: 0px;
+  --radius-round: 0px;
+
+  --shadow-xs: 0 0px 0px rgba(0,0,0,0);
+  --shadow-sm: 0 0px 0px rgba(0,0,0,0);
+  --shadow-md: 0 0px 0px rgba(0,0,0,0);
+  --shadow-lg: 0 0px 0px rgba(0,0,0,0);
+  --shadow-glow-brand: 0 0px 0px rgba(0,0,0,0);
+  --shadow-glow-green: 0 0px 0px rgba(0,0,0,0);
+  --shadow-glow-coral: 0 0px 0px rgba(0,0,0,0);
+  --shadow-inner-glass: inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+/* Dark theme: shadows are near-black and stronger, because a soft blue shadow does not show on a dark page. */
+[data-theme="dark"] {
+  --shadow-xs: 0 0px 0px rgba(0,0,0,0);
+  --shadow-sm: 0 0px 0px rgba(0,0,0,0);
+  --shadow-md: 0 0px 0px rgba(0,0,0,0);
+  --shadow-lg: 0 0px 0px rgba(0,0,0,0);
+  --shadow-inner-glass: inset 0 1px 0 rgba(255,255,255,0.08);
+}

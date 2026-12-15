@@ -1,0 +1,22 @@
+<!-- @dsCard group="Brand" viewport="700x180" name="Glassmorphism" subtitle="Frosted chrome recipe — white 55–70% + blur 16–24" -->
+<meta charset="utf-8">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../styles.css">
+<style>
+body{margin:0;padding:18px;background:var(--surface-card);font-family:var(--font-sans);color:var(--ink-800);}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.sw{flex:1;min-width:70px;height:64px;border-radius:min(12px, var(--radius-max));display:flex;flex-direction:column;justify-content:flex-end;padding:8px;box-sizing:border-box;}
+.sw b{font-size:10px;font-weight:700;}
+.sw span{font-size:9px;opacity:0.8;font-family:var(--font-mono);}
+a{color:var(--brand-600);} a:hover{color:var(--brand-700);}
+
+</style>
+
+<div style="position:relative;height:140px;border-radius:min(18px, var(--radius-max));overflow:hidden;background:var(--brand-500)">
+  <div style="position:absolute;left:-20px;top:-30px;width:160px;height:160px;border-radius:50%;background:var(--accent-coral)"></div>
+  <div style="position:absolute;right:30px;bottom:-50px;width:180px;height:180px;border-radius:50%;background:var(--accent-green)"></div>
+  <div style="position:absolute;inset:22px 90px;background:rgba(var(--glass-rgb),0.6);backdrop-filter:blur(18px);border:1px solid var(--border-glass);border-radius:min(18px, var(--radius-max));box-shadow:var(--shadow-md),inset 0 1px 0 rgba(255,255,255,0.7);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px">
+    <span style="font-weight:800;color:var(--ink-900);font-size:14px">GlassPanel</span>
+    <span style="font-size:10.5px;color:var(--ink-800);font-family:var(--font-mono)">rgba(255,255,255,.6) + blur(18px) + inset highlight</span>
+  </div>
+</div>

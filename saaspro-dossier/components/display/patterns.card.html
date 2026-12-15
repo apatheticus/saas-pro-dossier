@@ -1,0 +1,83 @@
+<!-- @dsCard group="Components" viewport="1100x900" name="Style A patterns" subtitle="v2 style A: KPI panel, notched card, list rows, detail panel, tab columns, board" -->
+<meta charset="utf-8">
+<script src="../../theme.js"></script>
+<title>SaaS Pro Dossier — Style A patterns</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../vendor/react.development.js"></script>
+<script src="../../vendor/react-dom.development.js"></script>
+<script src="../../vendor/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="../../ui_kits/icons.js"></script>
+<style>body{margin:0;padding:16px;background:var(--surface-page);font-family:var(--font-sans);} a{color:var(--brand-600);} a:hover{color:var(--brand-700);}</style>
+<div id="root"></div>
+<script type="text/babel">
+const NS = window['SaaSProDesignSystem_a02003'];
+const { KpiPanel, SegmentBar, AvatarStack, TabColumns, NotchedCard, ListRow, DetailPanel, Tile, BoardLane, BoardCard, Card, Badge, IconTile, IconButton, Button, Select } = NS;
+const I = window.SPIcons;
+const date = { fontVariantNumeric: 'tabular-nums', fontWeight: 600, color: '#fff' };
+function Demo() {
+  const [sel, setSel] = React.useState(0);
+  const [view, setView] = React.useState('List');
+  const rows = [['Cloud Enablement Support', 'Bid decision', '20 Nov 2026', 'in 1 day', 'orange', I.message], ['CCIIO Security and Privacy Support', 'Proposal submittal decision', '24 Nov 2026', 'in 5 days', 'purple', I.send], ['FMSG Technical Support Contractor', 'Pursuit decision', '4 Jan 2027', 'in 46 days', 'brand', I.file]];
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: 16 }}>
+        <KpiPanel items={[
+          { label: 'Pursuits', value: '89', sub: '26 at a pipeline stage', icon: I.box(15) },
+          { label: 'Estimated value', unit: '$', value: '945.1M', sub: '32 of 89 priced', icon: I.dollar(15), color: 'green' },
+          { label: 'No proposal date', value: '49', sub: 'Of 89 in view', tone: 'warning', icon: I.calendar(15), color: 'orange' },
+        ]}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
+            <SegmentBar label="23–29 Nov" value="3" percent={100}><AvatarStack size={32} people={[{ name: 'Centers for Medicare', text: 'CMS' }, { name: 'Department of Transportation', text: 'DOT', color: 'orange' }, { name: 'Federal Railroad Administration', text: 'FRA', color: 'green' }]} /></SegmentBar>
+            <SegmentBar label="30 Nov–6 Dec" value="1" percent={33} note="Nearest 1 Dec 2026" />
+            <SegmentBar label="7–13 Dec" value="1" percent={33} note="Nearest 10 Dec 2026" />
+          </div>
+        </KpiPanel>
+        <Card padding={22} style={{ paddingBottom: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-muted)' }}>By stage</div>
+          <TabColumns style={{ marginTop: 'auto', paddingTop: 16 }} minHeight={84} maxHeight={150}
+            items={[{ label: 'Pursuit decision', value: 7 }, { label: 'Bid decision', value: 4 }, { label: 'Close out', value: 10 }, { label: 'Bid qualification', value: 1 }]} />
+        </Card>
+      </div>
+      <NotchedCard title="89 pursuits" notchX={200} value={view} onChange={setView}
+        tabs={[{ label: 'List', icon: I.list(15) }, { label: 'Board', icon: I.columns(15) }]}
+        action={<span style={{ fontSize: 12, color: 'var(--navy-text-muted)' }}>{view === 'List' ? 'Click a row to open it' : 'Scrolls sideways'}</span>}>
+        {view === 'List' ? (
+          <div style={{ display: 'grid', gridTemplateColumns: '1.35fr 1fr', gap: 16, alignItems: 'start' }}>
+            <div>
+              <ListRow header columns="190px" title="Pursuit"><span>Stage</span></ListRow>
+              {rows.map((r, i) => (
+                <ListRow key={r[0]} columns="190px" selected={i === sel} onClick={() => setSel(i)} title={r[0]} subtitle={r[2] + ' · ' + r[3]}
+                  leading={<IconTile color={r[4]} size={26}>{r[5](12)}</IconTile>}>
+                  <span><Badge status="brand">{r[1]}</Badge></span>
+                </ListRow>
+              ))}
+            </div>
+            <DetailPanel overline="Pursuit" title={rows[sel][0]} meta={<Badge status="brand">{rows[sel][1]}</Badge>}
+              footer={<><span>Opens in the workspace</span><span style={{ display: 'flex', gap: 8 }}><Button size="sm" variant="dark" icon={I.edit(14)}>Edit</Button><Button size="sm" variant="outline">Open</Button></span></>}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                <Tile label="Next key date" icon={I.calendar(14)} value={rows[sel][2]} note={<Badge status="warning" dot>{rows[sel][3]}</Badge>} />
+                <Tile empty label="Sources" value="None cited" />
+              </div>
+              <SegmentBar dark date label="Proposal due" value="25 Nov 2026" percent={73} style={{ padding: '0 6px' }} />
+            </DetailPanel>
+          </div>
+        ) : (
+          <div tabIndex={0} role="region" aria-label="Board, scrolls sideways" style={{ display: 'flex', alignItems: 'flex-start', gap: 10, overflowX: 'auto', paddingBottom: 12 }}>
+            <BoardLane title="Bid decision" count={4} more={2}>
+              <BoardCard title="Cloud Enablement Support" meta={<><span>Proposal due</span><span style={date}>10 Dec 2026</span></>}
+                footer={<><Select dark compact options={['Proposal submittal decision']} style={{ flex: 1, minWidth: 0 }} aria-label="Move to" /><IconButton variant="dark" size="sm" label="Move">{I.arrowRight(14)}</IconButton></>} />
+              <BoardCard title="FDA On-Site Records Information Management IDIQ" meta={<><span>Proposal due</span><span style={date}>1 Dec 2026</span><Badge status="warning" dot>in 12 days</Badge></>} />
+            </BoardLane>
+            <BoardLane title="Proposal submittal decision" count={1}>
+              <BoardCard title="CCIIO Security and Privacy Support" meta={<><span>Proposal due</span><span style={date}>24 Nov 2026</span><Badge status="warning" dot>in 5 days</Badge></>} />
+            </BoardLane>
+            <BoardLane title="Data use agreement qualification" count={0} emptyLabel="No pursuits at this gate" />
+          </div>
+        )}
+      </NotchedCard>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script>

@@ -1,0 +1,165 @@
+<!-- @dsCard group="Orders" viewport="1340x1080" name="Orders" subtitle="v2 style A page: grouped KPIs, notched navy card, list with detail" -->
+<!-- @startingPoint section="Screens" subtitle="v2 style A list + detail page" viewport="1340x1080" -->
+<meta charset="utf-8">
+<script src="../../theme.js"></script>
+<title>SaaS Pro Dossier — Orders (v2 style A)</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../vendor/react.development.js"></script>
+<script src="../../vendor/react-dom.development.js"></script>
+<script src="../../vendor/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="../icons.js"></script>
+<style>
+html,body{margin:0;min-height:100%;}
+body{background:var(--surface-page);font-family:var(--font-sans);}
+a{color:var(--brand-600);} a:hover{color:var(--brand-700);}
+</style>
+<div id="root"></div>
+<script type="text/babel">
+const NS = window['SaaSProDesignSystem_a02003'];
+const { Topbar, Sidebar, Dock, SearchInput, IconButton, Avatar, Button, Select, Card, Badge, IconTile,
+  KpiPanel, SegmentBar, AvatarStack, TabColumns, NotchedCard, ListRow, DetailPanel, Tile } = NS;
+const I = window.SPIcons;
+
+const ORDERS = [
+  { id: '#1234', who: 'Maya Chen', role: 'Product Lead', co: 'Brightwave', date: 'May 22', st: 'success', s: 'Completed', amt: '299.00', color: 'coral' },
+  { id: '#1233', who: 'Luis Ortega', role: 'Founder', co: 'Fieldnote', date: 'May 21', st: 'success', s: 'Completed', amt: '149.00', color: 'green' },
+  { id: '#1232', who: 'Priya Nair', role: 'Head of Operations', co: 'Northwind Labs', date: 'May 20', st: 'warning', s: 'Pending', amt: '99.00', color: 'orange' },
+  { id: '#1231', who: 'Sam Whitaker', role: 'Analyst', co: 'Kestrel Data', date: 'May 19', st: 'success', s: 'Completed', amt: '199.00', color: 'purple' },
+  { id: '#1230', who: 'Tess Albright', role: 'Engineer', co: 'Loomstack', date: 'May 18', st: 'danger', s: 'Failed', amt: '58.00', color: 'brand' },
+];
+const ITEMS = [['purple', I.box, '49.00', 'SaaS UI Kit'], ['orange', I.trend, '30.00', 'Analytics Plus'], ['green', I.cloud, '20.00', 'Cloud Storage']];
+const mono = { fontFamily: 'var(--font-mono)', fontVariantNumeric: 'tabular-nums' };
+
+function App() {
+  const [route, setRoute] = React.useState('Orders');
+  const [sel, setSel] = React.useState(2);
+  const o = ORDERS[sel];
+  return (
+    <div style={{ maxWidth: 1340, margin: '0 auto', padding: '26px 24px 90px' }}>
+      <div style={{ borderRadius: 'var(--radius-xl)', overflow: 'hidden', boxShadow: 'var(--shadow-lg)', border: '1px solid var(--border-glass)', background: 'var(--surface-page)' }}>
+        <Topbar
+          center={<SearchInput glass placeholder="Search…" style={{ minWidth: 320 }} />}
+          right={<>
+            <IconButton variant="glass" label="Notifications">{I.bell()}</IconButton>
+            <IconButton variant="glass" label="Settings">{I.gear()}</IconButton>
+            <Avatar name="John Doe" size={34} ring />
+          </>} />
+        <div style={{ display: 'flex' }}>
+          <Sidebar active={route} onSelect={setRoute} width={216}
+            items={[
+              { label: 'Overview', icon: I.home() }, { label: 'Analytics', icon: I.chart() }, { label: 'Customers', icon: I.users() },
+              { label: 'Products', icon: I.box() }, { label: 'Orders', icon: I.orders(), badge: 4 }, { label: 'Settings', icon: I.gear() },
+            ]}
+            footer={
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 8px' }}>
+                <Avatar name="John Doe" size={34} status="online" />
+                <div>
+                  <div style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--ink-800)' }}>John Doe</div>
+                  <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>Admin</div>
+                </div>
+              </div>
+            } />
+          <main style={{ flex: 1, minWidth: 0, padding: '22px 24px 64px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+              <div>
+                <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'calc(26px * var(--display-scale))', fontWeight: 'var(--display-weight)', letterSpacing: 'var(--display-tracking)', textTransform: 'var(--display-case)', color: 'var(--ink-900)', lineHeight: 1.15 }}>Orders</h1>
+                <div style={{ marginTop: 2, fontSize: 13, color: 'var(--text-muted)' }}>312 orders in May 2026</div>
+              </div>
+              <div style={{ display: 'flex', gap: 10 }}>
+                <Button variant="outline" icon={I.download(15)}>Export</Button>
+                <Button icon={I.plus(15)}>New Order</Button>
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1.7fr 1fr', gap: 18 }}>
+              <KpiPanel items={[
+                { label: 'Total Revenue', unit: '$', value: '24.8K', delta: 12.5 },
+                { label: 'Orders', value: '312', delta: 8.2 },
+                { label: 'Avg. Order Value', unit: '$', value: '79.49', delta: 4 },
+              ]}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 14, fontSize: 12, fontWeight: 600, color: 'var(--text-muted)' }}>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink-900)' }}>Monthly Goal</span>
+                  <span><span style={{ ...mono, color: 'var(--ink-900)' }}>$24.8K</span> of $50K · 49.6%</span>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 12 }}>
+                  <SegmentBar label="Week 1" value="$9.4K" percent={75}><AvatarStack people={[{ name: 'Maya Chen', color: 'coral' }, { name: 'Luis Ortega', color: 'green' }, { name: 'Sam Whitaker', color: 'purple' }, { name: 'John Doe' }, { name: 'Ana Kim', color: 'orange' }]} /></SegmentBar>
+                  <SegmentBar label="Week 2" value="$8.1K" percent={65}><AvatarStack people={[{ name: 'Priya Nair', color: 'orange' }, { name: 'Tess Albright', color: 'teal' }, { name: 'Ravi Bose', color: 'purple' }]} /></SegmentBar>
+                  <SegmentBar label="Week 3" value="$6.9K" percent={55}><AvatarStack people={[{ name: 'Maya Chen', color: 'coral' }, { name: 'Eli Vance', color: 'green' }, { name: 'Luis Ortega' }]} /></SegmentBar>
+                  <SegmentBar label="Week 4" value="$0.4K" percent={3}><AvatarStack people={[{ name: 'Priya Nair', color: 'orange' }, { name: 'Sam Whitaker', color: 'purple' }]} /></SegmentBar>
+                </div>
+              </KpiPanel>
+              <Card padding={22} style={{ paddingBottom: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                  <div>
+                    <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-muted)' }}>Revenue by Channel</div>
+                    <div style={{ display: 'flex', alignItems: 'baseline', marginTop: 4, fontSize: 32, fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--ink-900)', lineHeight: 1.1 }}>
+                      <span style={{ fontSize: '0.58em', fontWeight: 500, letterSpacing: 0, color: 'var(--text-muted)', marginRight: 3 }}>$</span>24.8K
+                    </div>
+                  </div>
+                  <IconButton size="sm" label="Open channel report">{I.arrowUpRight(15)}</IconButton>
+                </div>
+                <TabColumns style={{ marginTop: 'auto', paddingTop: 18 }} minHeight={62} maxHeight={132}
+                  items={[{ label: 'Direct', value: 50, display: '50%' }, { label: 'Organic', value: 30, display: '30%' }, { label: 'Referral', value: 15, display: '15%' }, { label: 'Social', value: 5, display: '5%' }]} />
+              </Card>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--ink-900)', marginRight: 8, whiteSpace: 'nowrap' }}>Active filters</span>
+              <Select options={['All customers']} style={{ flex: 1 }} aria-label="Customer" />
+              <Select options={['All statuses', 'Pending', 'Completed', 'Failed']} style={{ flex: 1 }} aria-label="Status" />
+              <Select options={['May 2026', 'April 2026']} style={{ flex: 1 }} aria-label="Month" />
+              <SearchInput placeholder="Search order #" style={{ flex: 1, height: 42, boxSizing: 'border-box' }} />
+            </div>
+
+            <NotchedCard title="Recent Orders" notchX={428} defaultValue="All Orders"
+              tabs={[{ label: 'All Orders', count: 16 }, { label: 'Pending', count: 3 }, { label: 'Completed', count: 12 }]}
+              action={<span style={{ display: 'flex', gap: 8 }}>
+                <IconButton variant="dark" size="sm" label="Export orders">{I.download(15)}</IconButton>
+                <IconButton variant="dark" size="sm" label="More actions">{I.dots(15)}</IconButton>
+              </span>}>
+              <div style={{ display: 'grid', gridTemplateColumns: '392px minmax(0, 1fr)', gap: 18, alignItems: 'start' }}>
+                <div>
+                  <ListRow header columns="84px 72px" title="Order"><span>Status</span><span style={{ textAlign: 'right' }}>Amount</span></ListRow>
+                  {ORDERS.map((r, i) => (
+                    <ListRow key={r.id} columns="84px 72px" selected={i === sel} onClick={() => setSel(i)}
+                      leading={<Avatar name={r.who} size={28} color={r.color} />}
+                      title={<span style={mono}>{r.id}</span>} subtitle={r.who + ' · ' + r.date}>
+                      <span><Badge status={r.st}>{r.s}</Badge></span>
+                      <span style={{ ...mono, fontWeight: 600, textAlign: 'right' }}>${r.amt}</span>
+                    </ListRow>
+                  ))}
+                </div>
+                <DetailPanel overline="Order details" title={<span style={mono}>{o.id}</span>}
+                  meta={<><Badge status={o.st}>{o.s}</Badge><span>{o.co} · {o.who}, {o.role}</span></>}
+                  footer={<>
+                    <span>Balance due <b style={{ ...mono, color: '#fff', marginLeft: 6 }}>${o.amt}</b></span>
+                    <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                      <IconButton variant="dark" size="sm" label="Copy payment link">{I.link(15)}</IconButton>
+                      <IconButton variant="dark" size="sm" label="Schedule">{I.calendar(15)}</IconButton>
+                      <Button size="sm" variant="outline" icon={I.mail(14)}>Send reminder</Button>
+                    </span>
+                  </>}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 8 }}>
+                    {ITEMS.map(([c, icon, amt, name]) => (
+                      <Tile key={name} label={name} icon={<IconTile color={c} size={26}>{icon(12)}</IconTile>} value={'$' + amt} mono />
+                    ))}
+                    <Tile empty label="Add item" icon={I.plus(14)} />
+                  </div>
+                </DetailPanel>
+              </div>
+            </NotchedCard>
+          </main>
+        </div>
+      </div>
+      <div style={{ position: 'fixed', left: '50%', bottom: 18, transform: 'translateX(-50%)', zIndex: 40 }}>
+        <Dock active="Home" items={[
+          { label: 'Home', icon: I.home(20) }, { label: 'Stats', icon: I.chart(20) }, { label: 'Products', icon: I.box(20) },
+          { label: 'Team', icon: I.users(20) }, { label: 'Settings', icon: I.gear(20) },
+        ]} />
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>

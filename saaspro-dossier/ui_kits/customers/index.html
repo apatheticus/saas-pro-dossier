@@ -1,0 +1,196 @@
+<!-- @dsCard group="Customers" viewport="1340x1260" name="Customers" subtitle="Health rows that open in place, segment tabs, add-customer modal" -->
+<!-- @startingPoint section="Screens" subtitle="Full-width account rows that open in place" viewport="1340x1260" -->
+<meta charset="utf-8">
+<script src="../../theme.js"></script>
+<title>SaaS Pro Dossier — Customers</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../vendor/react.development.js"></script>
+<script src="../../vendor/react-dom.development.js"></script>
+<script src="../../vendor/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="../icons.js"></script>
+<style>
+html,body{margin:0;min-height:100%;}
+body{background:var(--surface-page);font-family:var(--font-sans);}
+a{color:var(--brand-600);} a:hover{color:var(--brand-700);}
+</style>
+<div id="root"></div>
+<script type="text/babel">
+const NS = window['SaaSProDesignSystem_a02003'];
+const I = window.SPIcons;
+const mono = { fontFamily: 'var(--font-mono)', fontVariantNumeric: 'tabular-nums' };
+
+// The app frame every kit shares: brand top bar, glass sidebar, floating dock.
+function Frame({ active, dock, children }) {
+  const { Topbar, Sidebar, Dock, SearchInput, IconButton, Avatar } = NS;
+  const [route, setRoute] = React.useState(active);
+  return (
+    <div style={{ maxWidth: 1340, margin: '0 auto', padding: '26px 24px 90px' }}>
+      <div style={{ borderRadius: 'var(--radius-xl)', overflow: 'clip', boxShadow: 'var(--shadow-lg)', border: '1px solid var(--border-glass)', background: 'var(--surface-page)' }}>
+        <Topbar
+          center={<SearchInput glass placeholder="Search…" style={{ minWidth: 320 }} />}
+          right={<>
+            <IconButton variant="glass" label="Notifications">{I.bell()}</IconButton>
+            <IconButton variant="glass" label="Settings">{I.gear()}</IconButton>
+            <Avatar name="John Doe" size={34} ring />
+          </>} />
+        <div style={{ display: 'flex' }}>
+          <Sidebar active={route} onSelect={setRoute} width={216}
+            items={[
+              { label: 'Overview', icon: I.home() }, { label: 'Analytics', icon: I.chart() }, { label: 'Customers', icon: I.users() },
+              { label: 'Products', icon: I.box() }, { label: 'Orders', icon: I.orders(), badge: 4 }, { label: 'Settings', icon: I.gear() },
+            ]}
+            footer={
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 8px' }}>
+                <Avatar name="John Doe" size={34} status="online" />
+                <div>
+                  <div style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--ink-800)' }}>John Doe</div>
+                  <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>Admin</div>
+                </div>
+              </div>
+            } />
+          <main style={{ flex: 1, minWidth: 0, padding: '22px 24px 64px', display: 'flex', flexDirection: 'column', gap: 18 }}>{children}</main>
+        </div>
+      </div>
+      {dock && (
+        <div style={{ position: 'fixed', left: '50%', bottom: 18, transform: 'translateX(-50%)', zIndex: 40 }}>
+          <Dock active={dock} items={[
+            { label: 'Home', icon: I.home(20) }, { label: 'Stats', icon: I.chart(20) }, { label: 'Products', icon: I.box(20) },
+            { label: 'Team', icon: I.users(20) }, { label: 'Settings', icon: I.gear(20) },
+          ]} />
+        </div>
+      )}
+    </div>
+  );
+}
+// Page head: 26px/800 title, one muted line, actions on the right (DESIGN.md §8, step 1).
+function Head({ title, sub, children }) {
+  return (
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 16 }}>
+      <div>
+        <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'calc(26px * var(--display-scale))', fontWeight: 'var(--display-weight)', letterSpacing: 'var(--display-tracking)', textTransform: 'var(--display-case)', color: 'var(--ink-900)', lineHeight: 1.15 }}>{title}</h1>
+        {sub && <div style={{ marginTop: 4, fontSize: 13, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>{sub}</div>}
+      </div>
+      {children && <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>{children}</div>}
+    </div>
+  );
+}
+// Foot of a navy card: a dim count line on the left, a dark Button on the right (§8, step 5).
+function Foot({ left, children }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginTop: 14, padding: '0 8px', minHeight: 32, fontSize: 12.5, color: 'var(--navy-text-muted)' }}>
+      <span>{left}</span>{children}
+    </div>
+  );
+}
+const h14 = { fontSize: 14, fontWeight: 700, color: '#fff' };
+const right = { textAlign: 'right' };
+const date = { fontVariantNumeric: 'tabular-nums' };
+const DATA = [
+  { name: 'Ana Silva', email: 'ana@northwind.io', plan: 'Enterprise', mrr: '1,240', since: 'Jan 2024', s: 'Active', st: 'success', color: 'coral', seats: [42, 50], term: ['Renews', 'Jan 14, 2027', 36], last: 'Today', spark: [5, 6, 6, 7, 8, 8, 9, 10], owner: 'John Doe', inv: 'None' },
+  { name: 'Wei Chen', email: 'wei@acme.dev', plan: 'Pro', mrr: '299', since: 'Mar 2024', s: 'Active', st: 'success', color: 'green', seats: [8, 10], term: ['Renews', 'Mar 3, 2027', 22], last: 'Yesterday', spark: [3, 3, 4, 4, 4, 5, 5, 5], owner: 'Ana Kim', inv: 'None' },
+  { name: 'Maya Patel', email: 'maya@lumen.co', plan: 'Pro', mrr: '299', since: 'May 2026', s: 'Trial', st: 'info', color: 'purple', seats: [3, 10], term: ['Trial ends', 'Jun 2, 2026', 79], last: 'May 24', spark: [0, 1, 2, 2, 3, 3, 3, 3], owner: 'John Doe', inv: 'None' },
+  { name: 'Liam Walsh', email: 'liam@fjord.app', plan: 'Starter', mrr: '49', since: 'Nov 2025', s: 'Overdue', st: 'warning', color: 'orange', seats: [2, 3], term: ['Renews', 'Nov 20, 2026', 52], last: 'May 9', spark: [3, 3, 3, 2, 2, 2, 1, 1], owner: 'Ana Kim', inv: '1 open, $49', risk: true },
+  { name: 'Sofia Rossi', email: 'sofia@vela.io', plan: 'Enterprise', mrr: '980', since: 'Feb 2025', s: 'Active', st: 'success', color: 'brand', seats: [31, 40], term: ['Renews', 'Feb 8, 2027', 28], last: 'Today', spark: [6, 6, 7, 7, 7, 8, 8, 8], owner: 'John Doe', inv: 'None' },
+  { name: 'Tom Becker', email: 'tom@quanta.ai', plan: 'Starter', mrr: '49', since: 'Aug 2025', s: 'Churned', st: 'danger', color: 'brand', seats: [0, 3], term: ['Ended', 'May 12, 2026', 100], last: 'Apr 2', spark: [2, 2, 1, 1, 1, 0, 0, 0], owner: 'Ana Kim', inv: 'None', risk: true },
+];
+const pct = r => Math.round(100 * r.seats[0] / r.seats[1]);
+function AddModal({ open, onClose }) {
+  const { Modal, Button, Input, Select } = NS;
+  return (
+    <Modal open={open} title="Add customer" onClose={onClose}
+      footer={<><Button variant="outline" onClick={onClose}>Cancel</Button><Button onClick={onClose}>Add customer</Button></>}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <Input label="Full name" placeholder="Jane Cooper" />
+        <Input label="Email" placeholder="jane@company.com" />
+        <Select label="Plan" options={['Starter, $49 a month', 'Pro, $299 a month', 'Enterprise, custom']} />
+      </div>
+    </Modal>
+  );
+}
+
+const { Button, Select, IconButton, SearchInput, Badge, Avatar, KpiPanel, SegmentBar, NotchedCard, ListRow, DetailPanel, Tile, Sparkline } = NS;
+const COLS = "88px 92px 72px 150px 72px 82px 18px";
+const SEG = { 'All': () => true, 'At risk': r => r.risk, 'Trials': r => r.s === 'Trial', 'Top MRR': r => ['Ana Silva', 'Sofia Rossi', 'Wei Chen'].includes(r.name) };
+
+function App() {
+  const [tab, setTab] = React.useState('All');
+  const [q, setQ] = React.useState('');
+  const [openName, setOpenName] = React.useState('Liam Walsh');
+  const [modal, setModal] = React.useState(false);
+  const rows = DATA.filter(r => SEG[tab](r) && (r.name.toLowerCase().includes(q.toLowerCase()) || r.email.includes(q.toLowerCase())));
+  return (
+    <Frame active="Customers" dock="Team">
+      <Head title="Customers" sub="1,248 total · 86 new this month">
+        <Button variant="outline" icon={I.download(15)}>Export</Button>
+        <Button icon={I.plus(15)} onClick={() => setModal(true)}>Add customer</Button>
+      </Head>
+
+      <KpiPanel valueSize={30} items={[
+        { label: 'At risk', value: '3', suffix: 'accounts', sub: 'Overdue or usage falling', tone: 'danger', icon: I.flag(15), color: 'coral' },
+        { label: 'Trials ending', value: '2', suffix: 'this week', sub: 'Next: Maya Patel, Jun 2', tone: 'warning', icon: I.calendar(15), color: 'orange' },
+        { label: 'Renewals', value: '5', suffix: 'in June', sub: '$4.1K MRR up for renewal', icon: I.card(15), color: 'brand' },
+        { label: 'Healthy', value: '1,198', sub: '96% of customers', tone: 'success', icon: I.check(15), color: 'green' },
+      ]} />
+
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--ink-900)', marginRight: 8, whiteSpace: 'nowrap' }}>Filters</span>
+        <Select options={['All plans', 'Enterprise', 'Pro', 'Starter']} style={{ flex: 1 }} aria-label="Plan" />
+        <Select options={['Any owner', 'John Doe', 'Ana Kim']} style={{ flex: 1 }} aria-label="Owner" />
+        <SearchInput placeholder="Filter by name or email" onChange={e => setQ(e.target.value)} style={{ flex: 1.4, height: 42, boxSizing: 'border-box' }} />
+      </div>
+
+      <NotchedCard title="Accounts" notchX={160} value={tab} onChange={setTab}
+        tabs={[{ label: 'All', count: 6 }, { label: 'At risk', count: 2 }, { label: 'Trials', count: 1 }, { label: 'Top MRR', count: 3 }]}
+        action={<IconButton variant="dark" size="sm" label="More actions">{I.dots(15)}</IconButton>}>
+        <ListRow header columns={COLS} title="Customer"><span>Status</span><span>Plan</span><span style={right}>MRR</span><span>Seats used</span><span>Activity</span><span>Last seen</span><span /></ListRow>
+        {rows.map(r => {
+          const on = r.name === openName;
+          return (
+            <React.Fragment key={r.name}>
+              <ListRow columns={COLS} selected={on} expanded={on} onClick={() => setOpenName(on ? null : r.name)}
+                leading={<Avatar name={r.name} size={28} color={r.color} />} title={r.name} subtitle={r.email}>
+                <span><Badge status={r.st} dot>{r.s}</Badge></span>
+                <span>{r.plan}</span>
+                <span style={{ ...mono, fontWeight: 600, ...right }}>${r.mrr}</span>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}><SegmentBar bare dark label="Seats used" value={r.seats[0] + ' of ' + r.seats[1]} percent={pct(r)} height={8} /><span style={{ ...mono, width: 44, ...right }}>{r.seats[0]}/{r.seats[1]}</span></span>
+                <Sparkline data={r.spark} width={70} height={22} animate={false} color={on ? '#fff' : 'var(--accent-teal)'} />
+                <span style={date}>{r.last}</span>
+                <span aria-hidden="true" style={{ display: 'flex', transform: on ? 'rotate(180deg)' : 'none', transition: 'transform var(--dur-fast) var(--ease-out)' }}>{I.chevronDown(16)}</span>
+              </ListRow>
+              {on && (
+                <DetailPanel style={{ marginTop: 4, alignSelf: 'stretch' }}
+                  footer={<>
+                    <span>Owner <b style={{ color: '#fff', marginLeft: 6 }}>{r.owner}</b></span>
+                    <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                      <IconButton variant="dark" size="sm" label={'Email ' + r.name}>{I.mail(15)}</IconButton>
+                      <IconButton variant="dark" size="sm" label={'Edit ' + r.name}>{I.edit(15)}</IconButton>
+                      <Button size="sm" variant="outline">Open account</Button>
+                    </span>
+                  </>}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.25fr) minmax(0, 1fr)', gap: 18, alignItems: 'center' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 8 }}>
+                      <Tile label="Since" icon={I.calendar(14)} value={r.since} style={{ minHeight: 84 }} />
+                      <Tile label={r.term[0]} icon={I.flag(14)} value={r.term[1]} style={{ minHeight: 84 }} />
+                      <Tile label="Invoices" icon={I.file(14)} value={r.inv} style={{ minHeight: 84 }} />
+                      <Tile empty label="Add note" icon={I.plus(14)} style={{ minHeight: 84 }} />
+                    </div>
+                    <div style={{ display: 'grid', gap: 12, padding: '0 6px' }}>
+                      <SegmentBar dark label="Seats used" value={r.seats[0] + ' of ' + r.seats[1]} percent={pct(r)} />
+                      <SegmentBar dark date label={r.term[0] + ', term passed so far'} value={r.term[1]} percent={r.term[2]} />
+                    </div>
+                  </div>
+                </DetailPanel>
+              )}
+            </React.Fragment>
+          );
+        })}
+        {rows.length === 0 && <Tile empty label="No accounts match. Clear the filter, or add a customer." icon={I.search(14)} style={{ minHeight: 84, marginTop: 4 }} />}
+        <Foot left={'Showing ' + rows.length + ' of 1,248'}><Button variant="dark" size="sm">Load more</Button></Foot>
+      </NotchedCard>
+      <AddModal open={modal} onClose={() => setModal(false)} />
+    </Frame>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>

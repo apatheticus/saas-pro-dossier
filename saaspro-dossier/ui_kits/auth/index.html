@@ -1,0 +1,111 @@
+<!-- @dsCard group="Auth" viewport="1100x720" name="Auth" subtitle="Glass sign-in beside a navy preview panel; login → signup → success" -->
+<!-- @startingPoint section="Screens" subtitle="Glass login / signup flow with a navy preview" viewport="1100x720" -->
+<meta charset="utf-8">
+<script src="../../theme.js"></script>
+<title>SaaS Pro Dossier — Auth</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../vendor/react.development.js"></script>
+<script src="../../vendor/react-dom.development.js"></script>
+<script src="../../vendor/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="../icons.js"></script>
+<style>
+html,body{margin:0;min-height:100%;}
+body{background:var(--surface-page);font-family:var(--font-sans);}
+a{color:var(--brand-600);} a:hover{color:var(--brand-700);}
+</style>
+<div id="root"></div>
+<script type="text/babel">
+const NS = window['SaaSProDesignSystem_a02003'];
+const I = window.SPIcons;
+const { Button, Input, Checkbox, GlassPanel, IconTile, Stepper, Spinner, SegmentBar, AvatarStack, Tile, Badge, RaisedPanel, Stat } = NS;
+
+function App() {
+  const [mode, setMode] = React.useState('login');
+  const [loading, setLoading] = React.useState(false);
+  const submit = () => { setLoading(true); setTimeout(() => { setLoading(false); setMode('done'); }, 1200); };
+  const link = (label, to) => <a href="#" style={{ fontWeight: 700 }} onClick={e => { e.preventDefault(); setMode(to); }}>{label}</a>;
+  return (
+    <>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden', padding: 24, boxSizing: 'border-box' }}>
+        <div style={{ position: 'absolute', width: 380, height: 380, borderRadius: 'var(--radius-round)', background: 'var(--brand-100)', left: -140, top: -140 }} />
+        <div style={{ position: 'absolute', width: 340, height: 340, borderRadius: 'var(--radius-round)', background: 'var(--accent-coral-soft)', right: -120, bottom: -130 }} />
+        <div style={{ position: 'absolute', width: 200, height: 200, borderRadius: 'var(--radius-round)', background: 'var(--accent-green-soft)', right: '14%', top: -110 }} />
+        <GlassPanel tint={0.72} blur={22} radius="var(--radius-card)"
+          style={{ width: 920, maxWidth: '100%', padding: 10, boxSizing: 'border-box', position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.08fr)', gap: 10,
+            boxShadow: 'var(--shadow-lg), var(--shadow-inner-glass)', animation: 'sp-scale-in var(--dur-slow) var(--ease-enter) both' }}>
+          <div style={{ padding: '26px 28px 28px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+            <div style={{ marginBottom: 22 }}>
+              <span style={{ fontSize: 22, fontWeight: 800, letterSpacing: '-0.01em', color: 'var(--ink-900)' }}>SaaS<span style={{ color: 'var(--brand-500)' }}>Pro</span></span>
+            </div>
+            {mode === 'login' && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                <div style={{ marginBottom: 4 }}>
+                  <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'calc(26px * var(--display-scale))', fontWeight: 'var(--display-weight)', letterSpacing: 'var(--display-tracking)', textTransform: 'var(--display-case)', color: 'var(--ink-900)', lineHeight: 1.15 }}>Welcome back</h1>
+                  <div style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 4 }}>Sign in to your dashboard</div>
+                </div>
+                <Input label="Email" placeholder="you@company.com" prefix={I.mail(14)} />
+                <Input label="Password" type="password" placeholder="••••••••" prefix={I.lock(14)} />
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <Checkbox label="Remember me" defaultChecked />
+                  <a href="#" style={{ fontSize: 12, fontWeight: 600 }}>Forgot password?</a>
+                </div>
+                <Button size="lg" onClick={submit} style={{ width: '100%' }}>{loading ? <Spinner size={18} color="#fff" /> : 'Sign in'}</Button>
+                <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>New to SaaSPro? {link('Create an account', 'signup')}</div>
+              </div>
+            )}
+            {mode === 'signup' && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'calc(26px * var(--display-scale))', fontWeight: 'var(--display-weight)', letterSpacing: 'var(--display-tracking)', textTransform: 'var(--display-case)', color: 'var(--ink-900)', lineHeight: 1.15 }}>Create your account</h1>
+                <Stepper steps={['Account', 'Workspace', 'Done']} current={0} />
+                <Input label="Full name" placeholder="Jane Cooper" />
+                <Input label="Email" placeholder="you@company.com" prefix={I.mail(14)} />
+                <Input label="Password" type="password" placeholder="8+ characters" prefix={I.lock(14)} hint="Use at least 8 characters" />
+                <Button size="lg" onClick={submit} style={{ width: '100%' }}>{loading ? <Spinner size={18} color="#fff" /> : 'Create account'}</Button>
+                <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>Already have an account? {link('Sign in', 'login')}</div>
+              </div>
+            )}
+            {mode === 'done' && (
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 12, padding: '10px 0' }}>
+                <IconTile color="green" size={56}>{I.check(24)}</IconTile>
+                <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'calc(26px * var(--display-scale))', fontWeight: 'var(--display-weight)', letterSpacing: 'var(--display-tracking)', textTransform: 'var(--display-case)', color: 'var(--ink-900)' }}>You're in</h1>
+                <div style={{ fontSize: 13, color: 'var(--text-body)', lineHeight: 1.55 }}>Your dashboard is ready. We've sent a confirmation to your email.</div>
+                <Button onClick={() => setMode('login')} style={{ marginTop: 6 }} icon={I.arrowRight(15)}>Go to dashboard</Button>
+              </div>
+            )}
+          </div>
+
+          <div style={{ background: 'var(--fill-navy)', borderRadius: 'var(--radius-lg)', padding: 22, color: 'var(--navy-text)', display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div style={{ padding: '4px 4px 0' }}>
+              <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.07em', textTransform: 'uppercase', color: 'var(--navy-text-muted)' }}>Inside SaaSPro</div>
+              <div style={{ marginTop: 8, fontSize: 18, fontWeight: 700, lineHeight: 1.3, letterSpacing: '-0.01em', color: '#fff' }}>Your numbers first. Everything else second.</div>
+            </div>
+            <RaisedPanel padding={18} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                <Stat dark label="Monthly goal" value="49.6" suffix="% of $50K" />
+                <Badge status="brand">May 2026</Badge>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px 16px' }}>
+                <SegmentBar dark label="Week 1" value="$9.4K" percent={75} />
+                <SegmentBar dark label="Week 2" value="$8.1K" percent={65} />
+                <SegmentBar dark label="Week 3" value="$6.9K" percent={55} />
+                <SegmentBar dark label="Week 4" value="$0.4K" percent={3} />
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8 }}>
+                <Tile label="Revenue" value="$24.8K" mono style={{ minHeight: 76, padding: 12 }} />
+                <Tile label="Orders" value="312" mono style={{ minHeight: 76, padding: 12 }} />
+                <Tile empty label="Your metric" icon={I.plus(14)} style={{ minHeight: 76, padding: 12 }} />
+              </div>
+            </RaisedPanel>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '0 4px 2px', marginTop: 'auto' }}>
+              <AvatarStack ringColor="var(--navy-900)" max={4} people={[{ name: 'Maya Chen', color: 'coral' }, { name: 'Luis Ortega', color: 'green' }, { name: 'Priya Nair', color: 'orange' }, { name: 'Sam Whitaker', color: 'purple' }, { name: 'Ana Kim' }, { name: 'Eli Vance' }]} />
+              <span style={{ fontSize: 13, color: 'var(--navy-text-muted)' }}>Used by <b style={{ color: '#fff' }}>1,248</b> teams</span>
+            </div>
+          </div>
+        </GlassPanel>
+      </div>
+    </>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
