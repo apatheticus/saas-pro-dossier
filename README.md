@@ -366,7 +366,7 @@ Stop the server when done.
 
 ## License
 
-[MIT](LICENSE). Copyright (c) 2026 Zero Effort.
+[MIT](LICENSE). Copyright (c) 2026 Zerø Effort.
 
 The MIT license covers the original work in this repo. A copy ships inside the skill as `saaspro-dossier/LICENSE.txt`, so installed copies carry it.
 
@@ -380,3 +380,7 @@ Third-party files keep their own licenses. Sources, checksums and versions are i
 | Plus Jakarta Sans, JetBrains Mono | | SIL Open Font License 1.1. Subsets are embedded in `docs/*.svg`. |
 
 The vendor scripts are used only by the demo pages. They are not part of the design system.
+
+---
+
+Copyright © 2026 Zerø Effort. Released under the [MIT License](LICENSE).
