@@ -10,7 +10,7 @@ Install it in a project and Claude designs in the SaaS Pro Dossier brand: froste
 
 SaaS Pro Dossier is a theme of SaaS Pro Design v2. The components, the layout, the page recipe and the motion are the same. The colors, the corners, the shadows and the type of titles and labels are its own, in a light and a dark theme. Its sister themes are SaaS Pro Blackout and SaaS Pro Aegis.
 
-This repo was written from `saas-pro-design` (commit `6510f95`) by a script, then built and checked here. It stands on its own: edit here, then deploy to projects.
+This repo is generated. The master copy is `saas-pro-design`, and its `tools/variants.mjs` writes this repo. Make a change there and run it again: an edit made here is overwritten on the next run. Deploy to projects from here.
 
 | | |
 |---|---|
@@ -360,7 +360,7 @@ Stop the server when done.
 
 ## Contributing
 
-- Changes go in on a branch and reach `main` through a pull request.
+- Changes are made in `saas-pro-design` and arrive here through its `tools/variants.mjs`.
 - Before a pull request, all three checks must pass: `node tools/build-ds.mjs --check`, `node tools/brand-book.mjs check` and `node tools/build-docs.mjs --check`.
 - `DESIGN.md` is the source of truth. If a component and `DESIGN.md` disagree, fix one of them in the same change.
 
